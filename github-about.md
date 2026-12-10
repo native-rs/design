@@ -7,7 +7,7 @@
 | Репозиторий | Описание | Темы |
 | --- | --- | --- |
 | `.github` | Meet native., a family of Windows utilities designed to work together. | windows, desktop-utilities, rust |
-| `srez` | Capture a region, mark it up, or record it from one overlay on Windows. | windows, screen-capture, rust, screen-recorder |
+| `srez` | Capture a region, mark it up, or record it from one overlay on Windows. | windows, windows-11, screen-capture, rust, screen-recorder |
 | `clip` | Find the link, image, or file you copied earlier, right from Win + V. | windows, clipboard, clipboard-history, rust |
 | `path` | A Windows file manager built around the folders and files you work with every day. | windows, file-manager, rust |
 | `flow` | File transfers with clear progress, conflicts, and results. | windows, file-transfer, rust |
