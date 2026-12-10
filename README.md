@@ -1,39 +1,19 @@
-<p align="center">
-  <a href="media/showcase.webp">
-    <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="media/showcase.webp" type="image/webp">
-      <img src="media/showcase.png" alt="Design · Айдентика приложений native." width="1160">
-    </picture>
-  </a>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="media/showcase.webp" type="image/webp">
+    <img src="media/showcase.png" alt="Design — айдентика и интерфейсы native." width="1160">
+  </picture>
 </p>
 
-<h1 align="center">Design · Айдентика приложений native.</h1>
+Знаки, цвета и правила, по которым узнаются разные приложения native. Здесь лежат материалы, из которых собраны обложки и README.
 
-<p align="center">
-  Знаки, цвета и правила, по которым узнаются разные приложения native. Здесь лежат материалы, из которых собраны обложки и README.
-</p>
-
-<p align="center">
-  <a href="./marks/README.md"><img src="media/cta-1.png" width="190" height="39" alt="Галерея 3D-логотипов"></a>
-  <a href="https://github.com/native-rs#компоненты"><img src="media/cta-2.png" width="160" height="39" alt="К каталогу native."></a>
-</p>
-
-<p align="center">
-  <img src="media/status-1.png" width="135" height="27" alt="Айдентика native.">
-  <img src="media/status-2.png" width="262" height="27" alt="Статичные и анимированные обложки">
-</p>
-
-<p align="center">
-  <a href="#что-готовим">Что готовим</a> · <a href="#пример">Сценарий</a> · <a href="media/showcase.webp">Открыть анимацию</a> · <a href="media/logo.png">Логотип</a>
-</p>
-
-[Правила проектирования интерфейсов](INTERFACE.md)
+**[Правила интерфейсов](INTERFACE.md)** · [Галерея знаков](marks/README.md) · [Исходники обложек](render/README.md)
 
 ## Что готовим
 
-<table>
-  <tr><td width="33%" valign="top"><strong>Объёмные знаки</strong><br>Каждый логотип — отдельная 3D-модель со своей формой и материалом.</td><td width="33%" valign="top"><strong>Семейство обложек</strong><br>Графитовая типографика, светлая подача и заметное движение модели.</td><td width="33%" valign="top"><strong>Готовые файлы</strong><br>PNG для карточек и статичных обложек, WebP для плавной анимации.</td></tr>
-</table>
+- **Объёмные знаки.** Каждый логотип — отдельная 3D-модель со своей формой и материалом.
+- **Семейство обложек.** Графитовая типографика, светлая подача и заметное движение модели.
+- **Готовые файлы.** PNG для карточек и статичных обложек, WebP для плавной анимации.
 
 ## Пример
 
