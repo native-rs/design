@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>native. — визуальная система</title>
+  <link rel="stylesheet" href="system.css">
+  <script defer src="icons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topbar">
+      <a class="wordmark" href="#system" aria-label="native. Основа визуальной системы">native.</a>
+      <nav class="sections" aria-label="Разделы прототипа">
+        <a href="#system" aria-current="page">Основа</a>
+        <a href="#clip">Clip</a>
+        <a href="#shift">Shift</a>
+        <a href="#flow">Flow</a>
+      </nav>
+      <span class="top-note">Визуальная система</span>
+    </div>
+  </header>
+
+  <main class="sheet">
+    <section class="page" id="system" data-page aria-labelledby="system-title">
+      <div class="page-intro system-intro">
+        <div>
+          <h1 id="system-title">Интерфейсы<br> native.</h1>
+          <p>Одна геометрия для поиска, выбора и действия. Три компоновки для разных задач Windows.</p>
+        </div>
+        <div class="foundation-sample">
+          <div class="sample-toolbar">
+            <div class="sample-icon"><canvas data-icon="window"></canvas></div>
+            <strong>Элементы управления</strong>
+          </div>
+          <div class="sample-row">
+            <span>Фокус клавиатуры</span>
+            <button type="button" class="button focus-demo" id="focus-example">Проверить фокус</button>
+          </div>
+          <div class="sample-row">
+            <span>Выбор</span>
+            <div class="mini-options" aria-label="Плотность списка">
+              <button class="plain" id="sample-normal" type="button" aria-pressed="true">Обычная</button>
+              <button class="plain" id="sample-compact" type="button" aria-pressed="false">Плотная</button>
+            </div>
+          </div>
+          <div class="sample-row">
+            <span>Переключатель</span>
+            <button class="switch" id="sample-switch" role="switch" type="button" aria-checked="true" aria-label="Показывать разделители">
+              <span class="switch-track"></span><span class="switch-label">Вкл</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="foundations">
+        <section class="foundation" aria-labelledby="palette">
+          <h2 id="palette">Поверхности и текст</h2>
+          <div class="swatches">
+            <div><i style="--swatch:var(--ink)"></i><strong>Текст</strong><code>#151515</code></div>
+            <div><i style="--swatch:var(--muted)"></i><strong>Вторичный</strong><code>#555555</code></div>
+            <div><i style="--swatch:var(--rule)"></i><strong>Граница</strong><code>#D8D8D8</code></div>
+            <div><i style="--swatch:var(--selection)"></i><strong>Выбор</strong><code>#E8E8E8</code></div>
+            <div><i style="--swatch:var(--stage)"></i><strong>Полотно</strong><code>#F3F3F3</code></div>
+            <div><i style="--swatch:var(--surface)"></i><strong>Окно</strong><code>#FFFFFF</code></div>
+          </div>
+        </section>
+
+        <section class="foundation type-foundation" aria-labelledby="font">
+          <h2 id="font">Шрифт и числа</h2>
+          <div class="type-specimen">
+            <strong>Аа</strong>
+            <div>IBM Plex Sans <span>·</span> 400 / 700<br><code>14 px / 20 px</code></div>
+            <div class="type-digits">01:24 <span>·</span> 128 МБ</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="foundations second-foundations">
+        <section class="foundation" aria-labelledby="icon-grid-title">
+          <h2 id="icon-grid-title">Иконки инструментов</h2>
+          <div class="icon-grid">
+            <div><canvas data-icon="search"></canvas><span>Поиск</span></div>
+            <div><canvas data-icon="file"></canvas><span>Файл</span></div>
+            <div><canvas data-icon="folder"></canvas><span>Папка</span></div>
+            <div><canvas data-icon="copy"></canvas><span>Копировать</span></div>
+            <div><canvas data-icon="pin"></canvas><span>Закрепить</span></div>
+            <div><canvas data-icon="layouts"></canvas><span>Раскладки</span></div>
+            <div><canvas data-icon="transfer"></canvas><span>Перенос</span></div>
+            <div><canvas data-icon="pause"></canvas><span>Пауза</span></div>
+          </div>
+        </section>
+
+        <section class="foundation" aria-labelledby="row-title">
+          <h2 id="row-title">Состояния строки</h2>
+          <div id="sample-list" class="example-list" role="group" aria-labelledby="row-title">
+            <button type="button" class="example-row"><canvas data-icon="file"></canvas>Документация <span>PDF</span></button>
+            <button type="button" class="example-row is-selected" aria-pressed="true"><canvas data-icon="file"></canvas>Карта интерфейсов <span>PNG</span></button>
+            <button type="button" class="example-row"><canvas data-icon="folder"></canvas>Исходники <span>Папка</span></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="clip" data-page hidden aria-labelledby="clip-title">
+      <div class="page-intro app-intro">
+        <div><h1 id="clip-title">Clip</h1><p>История слева, содержимое и действие справа.</p></div>
+      </div>
+      <div class="stage clip-stage">
+        <article class="window clip-window" aria-label="Прототип Clip">
+          <header class="window-title">
+            <span class="product-icon"><canvas data-icon="clipboard"></canvas></span>
+            <strong>История буфера</strong>
+            <span class="window-shortcut"><kbd>Win</kbd><kbd>V</kbd></span>
+          </header>
+          <div class="clip-search">
+            <label class="search-field"><canvas data-icon="search"></canvas>
+              <input id="clip-query" type="search" placeholder="Поиск по истории" aria-label="Поиск по истории" autocomplete="off">
+            </label>
+            <button class="button quiet" id="toggle-pins" type="button" aria-pressed="false"><canvas data-icon="pin"></canvas>Закреплённые</button>
+          </div>
+          <div class="clip-split">
+            <div class="clip-index">
+              <div id="clip-list" class="clip-list" role="listbox" aria-label="Записи истории" tabindex="0"></div>
+            </div>
+            <div class="clip-entry" id="clip-entry"></div>
+          </div>
+          <footer class="window-footer clip-footer">
+            <span><kbd>↑</kbd><kbd>↓</kbd> выбор <kbd>Enter</kbd> копировать</span>
+            <output id="clip-status" aria-live="polite"></output>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="shift" data-page hidden aria-labelledby="shift-title">
+      <div class="page-intro app-intro">
+        <div><h1 id="shift-title">Shift</h1><p>Раскладка видна до применения. Положение окон можно поменять прямо на схеме.</p></div>
+      </div>
+      <div class="stage shift-stage">
+        <article class="window shift-window" aria-label="Прототип Shift">
+          <header class="window-title">
+            <span class="product-icon"><canvas data-icon="layouts"></canvas></span>
+            <strong>Раскладка окон</strong>
+          </header>
+          <div class="shift-content">
+            <div class="monitor-preview">
+              <div class="monitor-heading"><strong>Монитор 1</strong><span>2560 × 1440</span></div>
+              <div id="screen-zones" class="screen-zones" aria-label="Области на мониторе"></div>
+              <p id="zone-hint" class="zone-hint">Нажми на область, чтобы выбрать приложение.</p>
+            </div>
+            <div class="shift-presets">
+              <h2>Шаблоны</h2>
+              <div id="layout-options" class="layout-options" role="group" aria-label="Шаблоны раскладки"></div>
+            </div>
+          </div>
+          <footer class="window-footer action-footer">
+            <output id="shift-status" aria-live="polite"></output>
+            <button type="button" class="button primary" id="apply-layout"><canvas data-icon="check"></canvas>Применить</button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="flow" data-page hidden aria-labelledby="flow-title">
+      <div class="page-intro app-intro">
+        <div><h1 id="flow-title">Flow</h1><p>Ход переноса виден в компактном окне. Очередь можно раскрыть при необходимости.</p></div>
+      </div>
+      <div class="stage flow-stage">
+        <article class="window flow-window" aria-label="Прототип Flow">
+          <header class="window-title">
+            <span class="product-icon"><canvas data-icon="transfer"></canvas></span>
+            <strong>Копирование файлов</strong>
+          </header>
+          <div class="flow-body">
+            <div class="flow-heading">
+              <div><strong id="flow-file">Записи экрана</strong><div id="flow-summary" class="secondary-text"></div></div>
+              <strong class="flow-percent" id="flow-percent">0%</strong>
+            </div>
+            <progress id="flow-progress" max="100" value="0" aria-label="Ход копирования"></progress>
+            <div class="flow-meta"><span id="flow-target"></span><span id="flow-speed"></span></div>
+            <details class="queue">
+              <summary><canvas data-icon="stack"></canvas>Очередь <span id="queue-count"></span><canvas data-icon="chevron"></canvas></summary>
+              <ul id="flow-queue"></ul>
+            </details>
+          </div>
+          <footer class="window-footer action-footer flow-actions">
+            <output id="flow-status" aria-live="polite"></output>
+            <button type="button" class="button quiet" id="cancel-flow">Отмена</button>
+            <button type="button" class="button primary" id="flow-primary"></button>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+  <dialog id="cancel-dialog">
+    <form method="dialog">
+      <h2>Остановить копирование?</h2>
+      <p>Дальше файлы из очереди копироваться не будут.</p>
+      <div class="dialog-actions">
+        <button class="button quiet" value="back" autofocus>Вернуться</button>
+        <button class="button primary" value="stop">Остановить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
