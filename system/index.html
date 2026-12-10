@@ -14,21 +14,20 @@
     <div class="topbar">
       <a class="wordmark" href="#system" aria-label="native. Основа визуальной системы">native.</a>
       <nav class="sections" aria-label="Разделы прототипа">
-        <a href="#system" aria-current="page">Основа</a>
-        <a href="#clip">Clip</a>
+        <a href="#clip" aria-current="page">Clip</a>
         <a href="#shift">Shift</a>
         <a href="#flow">Flow</a>
+        <a href="#system">Основа</a>
       </nav>
-      <span class="top-note">Визуальная система</span>
     </div>
   </header>
 
   <main class="sheet">
-    <section class="page" id="system" data-page aria-labelledby="system-title">
+    <section class="page" id="system" data-page hidden aria-labelledby="system-title">
       <div class="page-intro system-intro">
         <div>
-          <h1 id="system-title">Интерфейсы<br> native.</h1>
-          <p>Одна геометрия для поиска, выбора и действия. Три компоновки для разных задач Windows.</p>
+          <h1 id="system-title">Основа native.</h1>
+          <p>Цвет, типографика, состояния и пиктограммы.</p>
         </div>
         <div class="foundation-sample">
           <div class="sample-toolbar">
@@ -104,75 +103,63 @@
       </div>
     </section>
 
-    <section class="page" id="clip" data-page hidden aria-labelledby="clip-title">
-      <div class="page-intro app-intro">
-        <div><h1 id="clip-title">Clip</h1><p>История слева, содержимое и действие справа.</p></div>
-      </div>
-      <div class="stage clip-stage">
-        <article class="window clip-window" aria-label="Прототип Clip">
-          <header class="window-title">
-            <span class="product-icon"><canvas data-icon="clipboard"></canvas></span>
-            <strong>История буфера</strong>
-            <span class="window-shortcut"><kbd>Win</kbd><kbd>V</kbd></span>
-          </header>
-          <div class="clip-search">
-            <label class="search-field"><canvas data-icon="search"></canvas>
-              <input id="clip-query" type="search" placeholder="Поиск по истории" aria-label="Поиск по истории" autocomplete="off">
-            </label>
-            <button class="button quiet" id="toggle-pins" type="button" aria-pressed="false"><canvas data-icon="pin"></canvas>Закреплённые</button>
-          </div>
-          <div class="clip-split">
-            <div class="clip-index">
-              <div id="clip-list" class="clip-list" role="listbox" aria-label="Записи истории" tabindex="0"></div>
-            </div>
-            <div class="clip-entry" id="clip-entry"></div>
-          </div>
-          <footer class="window-footer clip-footer">
-            <span><kbd>↑</kbd><kbd>↓</kbd> выбор <kbd>Enter</kbd> копировать</span>
+    <section class="page" id="clip" data-page aria-labelledby="clip-title">
+      <article class="window clip-window" aria-label="Прототип Clip">
+        <header class="window-title">
+          <span class="product-icon"><canvas data-icon="clipboard"></canvas></span>
+          <h1 id="clip-title">История буфера</h1>
+          <div class="clip-header-actions">
             <output id="clip-status" aria-live="polite"></output>
-          </footer>
-        </article>
-      </div>
+            <span class="window-shortcut"><kbd>Win</kbd><kbd>V</kbd></span>
+          </div>
+        </header>
+        <div class="clip-split">
+          <section aria-label="Список истории" class="clip-index">
+            <div class="clip-search">
+              <label class="search-field"><canvas data-icon="search"></canvas>
+                <input id="clip-query" type="search" placeholder="Поиск по истории" aria-label="Поиск по истории" autocomplete="off">
+              </label>
+              <button class="button quiet pin-filter" id="toggle-pins" type="button" aria-label="Закреплённые" title="Закреплённые" aria-pressed="false"><canvas data-icon="pin"></canvas></button>
+            </div>
+            <div id="clip-list" class="clip-list" role="listbox" aria-label="Записи истории" tabindex="0"></div>
+            <div class="clip-list-footer">
+              <span id="clip-count"></span><span><kbd>↑</kbd><kbd>↓</kbd> выбор</span>
+            </div>
+          </section>
+          <section class="clip-entry" id="clip-entry" aria-label="Выбранная запись"></section>
+        </div>
+      </article>
     </section>
 
     <section class="page" id="shift" data-page hidden aria-labelledby="shift-title">
-      <div class="page-intro app-intro">
-        <div><h1 id="shift-title">Shift</h1><p>Раскладка видна до применения. Положение окон можно поменять прямо на схеме.</p></div>
-      </div>
-      <div class="stage shift-stage">
-        <article class="window shift-window" aria-label="Прототип Shift">
+      <article class="window shift-window" aria-label="Прототип Shift">
           <header class="window-title">
             <span class="product-icon"><canvas data-icon="layouts"></canvas></span>
-            <strong>Раскладка окон</strong>
+            <h1 id="shift-title">Раскладка окон</h1>
           </header>
           <div class="shift-content">
+            <div class="shift-presets">
+              <h2 class="sr-only">Шаблоны</h2>
+              <div id="layout-options" class="layout-options" role="group" aria-label="Шаблоны раскладки"></div>
+            </div>
             <div class="monitor-preview">
               <div class="monitor-heading"><strong>Монитор 1</strong><span>2560 × 1440</span></div>
               <div id="screen-zones" class="screen-zones" aria-label="Области на мониторе"></div>
               <p id="zone-hint" class="zone-hint">Нажми на область, чтобы выбрать приложение.</p>
-            </div>
-            <div class="shift-presets">
-              <h2>Шаблоны</h2>
-              <div id="layout-options" class="layout-options" role="group" aria-label="Шаблоны раскладки"></div>
             </div>
           </div>
           <footer class="window-footer action-footer">
             <output id="shift-status" aria-live="polite"></output>
             <button type="button" class="button primary" id="apply-layout"><canvas data-icon="check"></canvas>Применить</button>
           </footer>
-        </article>
-      </div>
+      </article>
     </section>
 
     <section class="page" id="flow" data-page hidden aria-labelledby="flow-title">
-      <div class="page-intro app-intro">
-        <div><h1 id="flow-title">Flow</h1><p>Ход переноса виден в компактном окне. Очередь можно раскрыть при необходимости.</p></div>
-      </div>
-      <div class="stage flow-stage">
-        <article class="window flow-window" aria-label="Прототип Flow">
+      <article class="window flow-window" aria-label="Прототип Flow">
           <header class="window-title">
             <span class="product-icon"><canvas data-icon="transfer"></canvas></span>
-            <strong>Копирование файлов</strong>
+            <h1 id="flow-title">Копирование файлов</h1>
           </header>
           <div class="flow-body">
             <div class="flow-heading">
@@ -191,8 +178,7 @@
             <button type="button" class="button quiet" id="cancel-flow">Отмена</button>
             <button type="button" class="button primary" id="flow-primary"></button>
           </footer>
-        </article>
-      </div>
+      </article>
     </section>
   </main>
   <dialog id="cancel-dialog">

@@ -6,7 +6,7 @@ const navigation = [...document.querySelectorAll(".sections a")];
 
 function showPage() {
   const requested = location.hash.slice(1);
-  const current = Object.hasOwn(pages, requested) ? requested : "system";
+  const current = Object.hasOwn(pages, requested) ? requested : "clip";
   for (const [id, page] of Object.entries(pages)) page.hidden = id !== current;
   for (const link of navigation) {
     if (link.hash === "#" + current) link.setAttribute("aria-current", "page");
@@ -91,6 +91,7 @@ function matchingHistory() {
 function showClip() {
   const list = $("clip-list"), entry = $("clip-entry");
   const items = matchingHistory();
+  $("clip-count").textContent = String(items.length) + " из " + history.length;
   list.replaceChildren();
   entry.replaceChildren();
   const current = items.find(item => item.id === clip.selected) ?? items[0];
@@ -115,7 +116,11 @@ function showClip() {
     row.id = "clip-item-" + item.id;
     row.setAttribute("role", "option");
     row.setAttribute("aria-selected", String(item.id === clip.selected));
-    row.append(iconElement(item.icon), node("span", "row-title", item.title));
+    const text = node("span", "row-text");
+    text.append(node("span", "row-title", item.title), node("small", "row-kind", item.type));
+    const badge = node("span", "row-badge");
+    badge.append(iconElement(item.icon));
+    row.append(badge, text);
     if (item.pinned) {
       const pin = node("span", "row-pin");
       pin.setAttribute("aria-label", "Закреплено");
@@ -132,9 +137,15 @@ function showClip() {
     });
     list.append(row);
   }
+  const heading = node("header", "entry-heading");
   const meta = node("div", "entry-meta");
   meta.append(node("span", "", current.type), node("span", "", current.group + ", " + current.time));
-  const content = node("div", "entry-content" + (["code", "folder"].includes(current.icon) ? " is-code" : ""), current.content);
+  const isLiteral = current.title === current.content;
+  if (!isLiteral) heading.append(node("h2", "", current.title));
+  heading.append(meta);
+  const titlePrefix = current.title + "\n\n";
+  const body = current.content.startsWith(titlePrefix) ? current.content.slice(titlePrefix.length) : current.content;
+  const content = node("div", "entry-content" + (["code", "folder"].includes(current.icon) ? " is-code" : ""), body);
   const actions = node("div", "entry-actions");
   const copy = button("Скопировать", "primary", "copy", () => copyEntry(current));
   const pin = button(current.pinned ? "Открепить" : "Закрепить", "quiet", "pin", () => {
@@ -143,8 +154,11 @@ function showClip() {
     showClip();
     if (items.length) list.focus();
   });
-  actions.append(copy, pin);
-  entry.append(meta, content, actions);
+  const key = node("kbd", "copy-key", "Enter");
+  key.setAttribute("aria-hidden", "true");
+  copy.append(key);
+  actions.append(pin, copy);
+  entry.append(heading, content, actions);
   paintIcons(pages.clip);
 }
 
