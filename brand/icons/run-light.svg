@@ -7,5 +7,5 @@
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g-run-light)" stroke="#D8DCE3" stroke-width="1.5"/>
   <rect x="3.2" y="3.2" width="57.6" height="57.6" rx="13.8" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1"/>
-  <circle cx="29" cy="29" r="10.5" fill="#1F1F22" fill-opacity="0.14" stroke="#1F1F22" stroke-width="2.3"/><path d="M37 37l9 9" stroke="#181818" stroke-width="2.6" stroke-linecap="round"/><path d="M27 25.5l5 3.5-5 3.5" fill="none" stroke="#1F1F22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="29" r="10.5" fill="#634E84" fill-opacity="0.14" stroke="#634E84" stroke-width="2.3"/><path d="M37 37l9 9" stroke="#222227" stroke-width="2.6" stroke-linecap="round"/><path d="M27 25.5l5 3.5-5 3.5" fill="none" stroke="#634E84" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
