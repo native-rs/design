@@ -127,3 +127,11 @@
   --native-success: #4ADE80;
   --native-success-fill: #152E20;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --native-control-ms: 0ms;
+    --native-popup-ms: 0ms;
+    --native-panel-ms: 0ms;
+  }
+}
