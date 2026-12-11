@@ -377,12 +377,28 @@ def main() -> None:
     if os.environ.get("SKIP_BANNERS") == "1":
         return
 
-    chrome = (
-        shutil.which("google-chrome")
-        or shutil.which("chromium")
-        or shutil.which("chromium-browser")
-        or "/home/ubuntu/.local/bin/google-chrome"
-    )
+    candidates = [
+        os.environ.get("CHROME_BIN"),
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+        shutil.which("chrome"),
+        shutil.which("msedge"),
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        os.path.join(
+            os.environ.get("LOCALAPPDATA", ""),
+            r"Google\Chrome\Application\chrome.exe",
+        ),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        "/home/ubuntu/.local/bin/google-chrome",
+    ]
+    chrome = next((p for p in candidates if p and os.path.isfile(p)), None)
+    if not chrome:
+        raise FileNotFoundError(
+            "Headless Chrome/Chromium/Edge not found. Set CHROME_BIN or SKIP_BANNERS=1."
+        )
     for mode in ("light", "dark"):
         with tempfile.NamedTemporaryFile(
             "w", suffix=".html", delete=False, encoding="utf-8"
