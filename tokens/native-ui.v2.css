@@ -1,0 +1,129 @@
+/* Generated from native-ui.v2.json (revision 1.0.0). Do not edit by hand. */
+
+:root {
+  --native-canvas: #F4F6F9;
+  --native-paper: #FFFFFF;
+  --native-panel: #F8F9FB;
+  --native-raised: #FFFFFF;
+  --native-ink: #111318;
+  --native-muted: #525866;
+  --native-disabled-text: #8C93A1;
+  --native-rule: #E4E7EE;
+  --native-edge: #CFD5E0;
+  --native-hover: #EEF1F6;
+  --native-pressed: #E4E8F0;
+  --native-selected: #EAEFF6;
+  --native-focus: #D94E28;
+  --native-disabled: #F1F3F6;
+  --native-action: #D94E28;
+  --native-action-hover: #C44320;
+  --native-action-pressed: #AF391A;
+  --native-action-text: #FFFFFF;
+  --native-danger: #C53030;
+  --native-danger-fill: #FDECEC;
+  --native-danger-hover: #FADADA;
+  --native-danger-pressed: #F5C6C6;
+  --native-warning: #9A5B13;
+  --native-warning-fill: #FEF3E2;
+  --native-success: #1E7A46;
+  --native-success-fill: #E8F7EE;
+  --native-icon-folder: #C7882E;
+  --native-icon-desktop: #6B7280;
+  --native-icon-download: #D94E28;
+  --native-icon-document: #525866;
+  --native-icon-image: #2E8555;
+  --native-icon-audio: #9B518F;
+  --native-icon-video: #B86B2B;
+  --native-icon-archive: #7C6450;
+  --native-icon-table: #2E7D5B;
+  --native-icon-drive: #5E6675;
+  --native-icon-storage: #D94E28;
+  --native-icon-storage-track: #E4E7EE;
+  --native-gap-xs: 4px;
+  --native-gap-sm: 8px;
+  --native-gap-md: 12px;
+  --native-gap-lg: 16px;
+  --native-gap-xl: 24px;
+  --native-button-height: 32px;
+  --native-compact-height: 28px;
+  --native-row-height: 30px;
+  --native-roomy-row-height: 36px;
+  --native-toolbar-height: 40px;
+  --native-sidebar-width: 200px;
+  --native-icon-size: 16px;
+  --native-control-radius: 7px;
+  --native-popup-radius: 10px;
+  --native-window-radius: 8px;
+  --native-hairline-width: 1px;
+  --native-focus-width: 2px;
+  --native-font-family: 'Inter', 'Segoe UI', sans-serif;
+  --native-caption-size: 11px;
+  --native-secondary-size: 12px;
+  --native-body-size: 13px;
+  --native-lead-size: 14px;
+  --native-section-size: 18px;
+  --native-heading-size: 24px;
+  --native-control-ms: 90ms;
+  --native-popup-ms: 130ms;
+  --native-panel-ms: 160ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --native-canvas: #0F1218;
+    --native-paper: #161A22;
+    --native-panel: #13171F;
+    --native-raised: #1E232E;
+    --native-ink: #F3F4F6;
+    --native-muted: #9CA3AF;
+    --native-disabled-text: #636B7A;
+    --native-rule: #252B37;
+    --native-edge: #343C4C;
+    --native-hover: #222834;
+    --native-pressed: #2A3140;
+    --native-selected: #242B39;
+    --native-focus: #E85D35;
+    --native-disabled: #1A1E27;
+    --native-action: #E85D35;
+    --native-action-hover: #F06E48;
+    --native-action-pressed: #D94E28;
+    --native-action-text: #FFFFFF;
+    --native-danger: #F87171;
+    --native-danger-fill: #331A1D;
+    --native-danger-hover: #422024;
+    --native-danger-pressed: #52272C;
+    --native-warning: #F5B951;
+    --native-warning-fill: #332614;
+    --native-success: #4ADE80;
+    --native-success-fill: #152E20;
+  }
+}
+
+[data-theme='dark'] {
+  --native-canvas: #0F1218;
+  --native-paper: #161A22;
+  --native-panel: #13171F;
+  --native-raised: #1E232E;
+  --native-ink: #F3F4F6;
+  --native-muted: #9CA3AF;
+  --native-disabled-text: #636B7A;
+  --native-rule: #252B37;
+  --native-edge: #343C4C;
+  --native-hover: #222834;
+  --native-pressed: #2A3140;
+  --native-selected: #242B39;
+  --native-focus: #E85D35;
+  --native-disabled: #1A1E27;
+  --native-action: #E85D35;
+  --native-action-hover: #F06E48;
+  --native-action-pressed: #D94E28;
+  --native-action-text: #FFFFFF;
+  --native-danger: #F87171;
+  --native-danger-fill: #331A1D;
+  --native-danger-hover: #422024;
+  --native-danger-pressed: #52272C;
+  --native-warning: #F5B951;
+  --native-warning-fill: #332614;
+  --native-success: #4ADE80;
+  --native-success-fill: #152E20;
+}
