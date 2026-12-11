@@ -377,8 +377,9 @@ def main() -> None:
     if os.environ.get("SKIP_BANNERS") == "1":
         return
 
+    env_bin = os.environ.get("CHROME_BIN")
     candidates = [
-        os.environ.get("CHROME_BIN"),
+        (shutil.which(env_bin) or env_bin) if env_bin else None,
         shutil.which("google-chrome"),
         shutil.which("chromium"),
         shutil.which("chromium-browser"),
