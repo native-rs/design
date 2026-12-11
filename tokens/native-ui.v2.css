@@ -13,11 +13,11 @@
   --native-hover: #EEF1F6;
   --native-pressed: #E4E8F0;
   --native-selected: #EAEFF6;
-  --native-focus: #D94E28;
+  --native-focus: #C44320;
   --native-disabled: #F1F3F6;
-  --native-action: #D94E28;
-  --native-action-hover: #C44320;
-  --native-action-pressed: #AF391A;
+  --native-action: #C44320;
+  --native-action-hover: #B53917;
+  --native-action-pressed: #A33213;
   --native-action-text: #FFFFFF;
   --native-danger: #C53030;
   --native-danger-fill: #FDECEC;
@@ -87,7 +87,7 @@
     --native-action: #E85D35;
     --native-action-hover: #F06E48;
     --native-action-pressed: #D94E28;
-    --native-action-text: #FFFFFF;
+    --native-action-text: #111318;
     --native-danger: #F87171;
     --native-danger-fill: #331A1D;
     --native-danger-hover: #422024;
@@ -117,7 +117,7 @@
   --native-action: #E85D35;
   --native-action-hover: #F06E48;
   --native-action-pressed: #D94E28;
-  --native-action-text: #FFFFFF;
+  --native-action-text: #111318;
   --native-danger: #F87171;
   --native-danger-fill: #331A1D;
   --native-danger-hover: #422024;
