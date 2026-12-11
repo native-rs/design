@@ -6,9 +6,9 @@
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#wm-dark)" stroke="#43464F" stroke-width="1.5"/>
-  <rect x="17" y="17" width="13" height="13" rx="3.5" fill="#D6D6D6"/>
-  <rect x="34" y="17" width="13" height="13" rx="3.5" fill="#EAEAEA" opacity="0.22"/>
-  <rect x="17" y="34" width="13" height="13" rx="3.5" fill="#EAEAEA" opacity="0.22"/>
-  <rect x="34" y="34" width="13" height="13" rx="3.5" fill="#EAEAEA"/>
-  <text x="80" y="45" font-family="Segoe UI Variable, Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#EAEAEA">native<tspan fill="#D6D6D6">.</tspan></text>
+  <rect x="17" y="17" width="13" height="13" rx="3.5" fill="#DCDCDC"/>
+  <rect x="34" y="17" width="13" height="13" rx="3.5" fill="#F0F0F0" opacity="0.22"/>
+  <rect x="17" y="34" width="13" height="13" rx="3.5" fill="#F0F0F0" opacity="0.22"/>
+  <rect x="34" y="34" width="13" height="13" rx="3.5" fill="#F0F0F0"/>
+  <text x="80" y="45" font-family="Segoe UI Variable, Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#F0F0F0">native<tspan fill="#DCDCDC">.</tspan></text>
 </svg>
