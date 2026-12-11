@@ -32,7 +32,12 @@ def main() -> None:
     for name, val in data["metrics"].items():
         root_entries.append((name, f"{val}px"))
     t = data["type"]
-    root_entries.append(("font-family", f"'{t['family']}', '{t['fallback']}', sans-serif"))
+    generic = {"sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif"}
+    families = [t["family"]] + [f.strip() for f in t["fallback"].split(",") if f.strip()]
+    formatted = [f if f.lower() in generic else f"'{f}'" for f in families]
+    if not any(f.lower() == "sans-serif" for f in families):
+        formatted.append("sans-serif")
+    root_entries.append(("font-family", ", ".join(formatted)))
     for name in ("caption_size", "secondary_size", "body_size", "lead_size", "section_size", "heading_size"):
         root_entries.append((name, f"{t[name]}px"))
     for name, val in data["motion"].items():

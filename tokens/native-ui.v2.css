@@ -56,7 +56,7 @@
   --native-window-radius: 12px;
   --native-hairline-width: 1px;
   --native-focus-width: 2px;
-  --native-font-family: 'Segoe UI Variable', 'Inter, Segoe UI, sans-serif', sans-serif;
+  --native-font-family: 'Segoe UI Variable', 'Inter', 'Segoe UI', sans-serif;
   --native-caption-size: 11px;
   --native-secondary-size: 12px;
   --native-body-size: 13px;
