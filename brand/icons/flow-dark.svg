@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="g-flow-dark" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#303238"/>
-      <stop offset="100%" stop-color="#23252A"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g-flow-dark)" stroke="#43464F" stroke-width="1.5"/>
-  <rect x="3.2" y="3.2" width="57.6" height="57.6" rx="13.8" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-  <path d="M18 25h25m-6-6 6 6-6 6" fill="none" stroke="#DCDCDC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 39H21m6-6-6 6 6 6" fill="none" stroke="#F0F0F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Flow"><rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#202020" stroke="#2E2E2E"/><g transform="translate(16 16) scale(1.33333)" fill="#F0F0F0"><path d="m14.78 2.22 4.5 4.5c.26.26.29.68.07.97l-.07.08-4.5 4.5a.75.75 0 0 1-1.13-.97l.07-.08L16.94 8H5.24a.75.75 0 0 1-.74-.65v-.1c0-.38.27-.7.64-.75h11.8l-3.22-3.22a.75.75 0 0 1-.07-.98l.07-.08a.75.75 0 0 1 .98-.07zl4.5 4.5zm4.72 14.43v.1c0 .38-.28.7-.64.74l-.1.01H7.06l3.22 3.22c.27.27.3.68.08.98l-.08.08a.75.75 0 0 1-.97.07l-.09-.07-4.5-4.5a.75.75 0 0 1-.07-.97l.07-.09 4.5-4.5a.75.75 0 0 1 1.14.98l-.08.08L7.07 16h11.69c.38 0 .7.28.74.65v.1z"/></g></svg>

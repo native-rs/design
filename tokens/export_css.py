@@ -27,8 +27,6 @@ def main() -> None:
     root_entries: list[tuple[str, str]] = []
     for name, val in data["light"].items():
         root_entries.append((name, val))
-    for name, val in data["icons"].items():
-        root_entries.append((f"icon-{name}", val))
     for name, val in data["metrics"].items():
         root_entries.append((name, f"{val}px"))
     t = data["type"]

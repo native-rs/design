@@ -1,4 +1,4 @@
-/* Generated from native-ui.v2.json (revision 2.3.0). Do not edit by hand. */
+/* Generated from native-ui.v2.json (revision 2.4.0). Do not edit by hand. */
 
 :root {
   --native-canvas: #F3F3F3;
@@ -27,18 +27,6 @@
   --native-warning-fill: #FFF4CE;
   --native-success: #0F7B0F;
   --native-success-fill: #DFF6DD;
-  --native-icon-folder: #F0B93A;
-  --native-icon-desktop: #5C5C5C;
-  --native-icon-download: #2E8B57;
-  --native-icon-document: #6B6B6B;
-  --native-icon-image: #B86B35;
-  --native-icon-audio: #D96B27;
-  --native-icon-video: #8C54A1;
-  --native-icon-archive: #B86E2E;
-  --native-icon-table: #2E8B57;
-  --native-icon-drive: #5C5C5C;
-  --native-icon-storage: #C42B1C;
-  --native-icon-storage-track: #E5E5E5;
   --native-gap-xs: 4px;
   --native-gap-sm: 8px;
   --native-gap-md: 12px;
@@ -56,6 +44,9 @@
   --native-window-radius: 8px;
   --native-hairline-width: 1px;
   --native-focus-width: 2px;
+  --native-indicator-width: 3px;
+  --native-indicator-height: 16px;
+  --native-progress-height: 3px;
   --native-font-family: 'Segoe UI Variable', 'Segoe UI', 'Inter', sans-serif;
   --native-caption-size: 11px;
   --native-secondary-size: 12px;

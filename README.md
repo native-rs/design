@@ -1,23 +1,30 @@
-# native. Design System
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/banners/design-dark.svg">
+  <img src="brand/banners/design-light.svg" alt="native. / design" width="100%">
+</picture>
 
-Единая визуальная система экосистемы **native.** в стиле **Clean Native под Windows 11**: слои Mica / Mica Alt, чистые нейтральные светлые и темные поверхности без синего, контрастный графитовый акцент, типографика `Segoe UI Variable` (с фоллбеком на `Inter`), строгая геометрия и единая система иконок.
+Визуальная система native.: токены, правила интерфейса и айдентика. Отсюда берут цвета, размеры и знаки все компоненты, SDK и сайт.
 
-## Структура репозитория
+## Что где лежит
 
-| Папка / файл | Назначение |
+| Путь | Назначение |
 | --- | --- |
-| `INTERFACE.md` | Спецификация стиля Clean Native Windows 11: поверхности, контраст, типографика, окна и анимации |
-| `tokens/native-ui.v2.json` | Единый источник правды по токенам (`light`, `dark`, `backdrop`, `icons`, `metrics`, `type`, `motion`) |
-| `tokens/export_css.py` | Генератор `tokens/native-ui.v2.css` (CSS-переменные + `prefers-color-scheme` + `prefers-reduced-motion`) |
-| `brand/generate_assets.py` | Воспроизводимый генератор логотипов, SVG-иконок всех компонентов и light/dark баннеров |
-| `brand/icons/` | Единые SVG-иконки (`light` и `dark`) для всех компонентов `native.` |
-| `brand/banners/` | Light/Dark баннеры организации в стиле Windows 11 Mica |
+| [`INTERFACE.md`](INTERFACE.md) | Правила интерфейса: поверхности, состояния, размеры, значки, айдентика |
+| [`tokens/native-ui.v2.json`](tokens/native-ui.v2.json) | Источник правды: темы `light` и `dark`, `backdrop`, `metrics`, `type`, `motion` |
+| [`tokens/CONTROLS.md`](tokens/CONTROLS.md) | Общие контролы и их поведение |
+| [`tokens/export_css.py`](tokens/export_css.py) | Собирает `tokens/native-ui.v2.css` для сайта |
+| [`brand/generate_assets.py`](brand/generate_assets.py) | Собирает знак, значки компонентов и баннеры |
+| [`brand/logo`](brand/logo), [`brand/icons`](brand/icons), [`brand/banners`](brand/banners) | Готовые SVG в светлой и тёмной теме |
+| [`github-about.md`](github-about.md) | Описания и темы репозиториев организации |
 
-## Обновление ассетов и токенов
+## Как обновлять
 
 ```bash
+pip install fonttools
 python3 tokens/export_css.py
 python3 brand/generate_assets.py
 ```
 
-После обновления `tokens/native-ui.v2.json` синхронизируйте файл и SHA коммита в `native-rs/sdk/crates/native-ui/tokens/`.
+После изменения токенов поднимите `revision`, скопируйте `tokens/native-ui.v2.json` в `native-rs/sdk/crates/native-ui/tokens/` и запишите commit в `SOURCE` рядом. Баннеры и значки из `brand/` копируются в `media/` репозиториев, которые их показывают.
+
+Сторонние материалы и их лицензии перечислены в [`brand/NOTICE.md`](brand/NOTICE.md).
