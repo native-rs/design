@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Собирает логотип, значки компонентов и баннеры native. из токенов.
 
-Все ассеты — плоские SVG. Текст переводится в кривые из Inter, поэтому
+Все ассеты — плоские SVG. Баннеры анимированы средствами CSS внутри SVG и
+остаются неподвижными, если в системе включено уменьшение движения. Текст переводится в кривые из Inter, поэтому
 результат не зависит от шрифтов на машине и в браузере.
 
 Зависимость: fonttools (`pip install fonttools`).
@@ -65,14 +66,21 @@ def glyph(name: str, x: float, y: float, size: float, fill: str) -> str:
     return f'<g transform="translate({x:g} {y:g}) scale({size / 24:g})" fill="{fill}">{body}</g>'
 
 
+EASE = "cubic-bezier(.2,0,0,1)"
+STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+
+
+def style(css: str) -> str:
+    return f"<style>{css}{STILL}</style>"
+
+
 def mark(theme: dict, x: float, y: float, size: float) -> str:
-    """Знак native.: плоская плитка цвета действия с «n.» внутри."""
-    letter, width = text("n.", 0, 0, size * 0.56, 700, theme["action_text"], -size * 0.01)
-    offset_x = x + (size - width) / 2
-    offset_y = y + size * 0.68
+    """Знак native.: две одинаковые полосы со сдвигом и точка. Сетка 24 × 24."""
     return (
-        f'<rect x="{x:g}" y="{y:g}" width="{size:g}" height="{size:g}" rx="{size * 0.22:g}" fill="{theme["action"]}"/>'
-        f'<g transform="translate({offset_x:.2f} {offset_y:.2f})">{letter}</g>'
+        f'<g transform="translate({x:g} {y:g}) scale({size / 24:g})" fill="{theme["ink"]}">'
+        '<rect x="3" y="5.2" width="13" height="5.6" rx="2.8"/>'
+        '<rect x="8" y="13.2" width="13" height="5.6" rx="2.8"/>'
+        '<circle cx="4.4" cy="16" r="2.2"/></g>'
     )
 
 
@@ -95,55 +103,281 @@ def mark_icon(theme: dict) -> str:
     return svg(64, 64, mark(theme, 0, 0, 64), "native.")
 
 
+def avatar(theme: dict) -> str:
+    """Знак на поле `canvas` для аватара организации."""
+    return svg(256, 256, f'<rect width="256" height="256" fill="{theme["canvas"]}"/>' + mark(theme, 56, 56, 144), "native.")
+
+
+def lockup(theme: dict, x: float, baseline: float, size: float) -> tuple[str, float]:
+    """Знак и слово `native.` на одной линии. Возвращает разметку и ширину."""
+    side = size * 1.1
+    word, width = text("native.", x + side * 1.22, baseline, size, 700, theme["ink"], -size * 0.025)
+    return mark(theme, x, baseline - side * 0.82, side) + word, side * 1.22 + width
+
+
 def wordmark(theme: dict) -> str:
-    word, width = text("native.", 80, 45, 40, 700, theme["ink"], -1.0)
-    return svg(int(80 + width + 4), 64, mark(theme, 0, 0, 64) + word, "native.")
+    body, width = lockup(theme, 0, 46, 44)
+    return svg(int(width + 4), 64, body, "native.")
 
 
-def nav_row(theme: dict, x: float, y: float, width: float, name: str, title: str, note: str, active: bool) -> str:
+def panel(theme: dict, x: float, y: float, width: float, height: float) -> str:
+    return (
+        f'<rect x="{x + 0.5:g}" y="{y + 0.5:g}" width="{width - 1:g}" height="{height - 1:g}" rx="8" '
+        f'fill="{theme["paper"]}" stroke="{theme["rule"]}"/>'
+    )
+
+
+def right_text(value: str, right: float, baseline: float, size: float, fill: str) -> str:
+    body, width = text(value, 0, baseline, size, 400, fill)
+    return f'<g transform="translate({right - width:.2f} 0)">{body}</g>'
+
+
+def selection(theme: dict, x: float, y: float, width: float, row: float, count: int, hold: float = 2.2) -> str:
+    """Выделение с признаком текущего пункта, которое по очереди проходит строки."""
+    step = 100 / count
+    frames = "".join(
+        f"{index * step:.2f}%,{(index + 1) * step - 10 / count:.2f}%{{transform:translateY({index * row:g}px)}}"
+        for index in range(count)
+    )
+    return (
+        style(f"@keyframes sel{{{frames}to{{transform:translateY(0)}}}}.sel{{animation:sel {count * hold:g}s {EASE} infinite}}")
+        + f'<g class="sel"><rect x="{x:g}" y="{y:g}" width="{width:g}" height="{row - 2:g}" rx="6" fill="{theme["selected"]}"/>'
+        f'<rect x="{x:g}" y="{y + (row - 2 - 16) / 2:g}" width="3" height="16" rx="1.5" fill="{theme["action"]}"/></g>'
+    )
+
+
+def row(theme: dict, x: float, y: float, width: float, height: float, icon: str | None, title: str, note: str) -> str:
     parts = []
-    if active:
-        parts.append(f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="36" rx="6" fill="{theme["selected"]}"/>')
-        parts.append(f'<rect x="{x:g}" y="{y + 10:g}" width="3" height="16" rx="1.5" fill="{theme["action"]}"/>')
-    parts.append(glyph(name, x + 14, y + 9, 18, theme["ink"]))
-    label, _ = text(title, x + 44, y + 23, 14, 400, theme["ink"])
-    hint, hint_width = text(note, 0, y + 23, 13, 400, theme["muted"])
+    left = x + 14
+    if icon:
+        parts.append(glyph(icon, left, y + (height - 2 - 18) / 2, 18, theme["ink"]))
+        left += 30
+    label, _ = text(title, left, y + height / 2 + 4, 14, 400, theme["ink"])
     parts.append(label)
-    parts.append(f'<g transform="translate({x + width - 14 - hint_width:.2f} 0)">{hint}</g>')
+    if note:
+        parts.append(right_text(note, x + width - 14, y + height / 2 + 4, 13, theme["muted"]))
     return "".join(parts)
+
+
+def rows_scene(theme: dict, x: float, y: float, width: float, items: list[tuple[str | None, str, str]]) -> str:
+    height = 30
+    parts = [selection(theme, x + 6, y + 4, width - 12, height, len(items))]
+    for index, (icon, title, note) in enumerate(items):
+        parts.append(row(theme, x + 6, y + 4 + index * height, width - 12, height, icon, title, note))
+    return "".join(parts)
+
+
+def progress(theme: dict, x: float, y: float, width: float, name: str, css: str) -> str:
+    return (
+        f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="3" rx="1.5" fill="{theme["rule"]}"/>'
+        f'<rect class="{name}" x="{x:g}" y="{y:g}" width="{width:g}" height="3" rx="1.5" fill="{theme["action"]}" '
+        f'style="transform-box:fill-box;transform-origin:left center;{css}"/>'
+    )
+
+
+def scene_path(theme, x, y, w, h):
+    return rows_scene(theme, x, y, w, [("path", "Документы", "Папка"), ("path", "Проекты", "Папка"), ("path", "Загрузки", "Папка")])
+
+
+def scene_clip(theme, x, y, w, h):
+    return rows_scene(theme, x, y, w, [(None, "github.com/native-rs", "Ссылка"), (None, "cargo test --workspace", "Текст"), (None, "Снимок экрана", "Изображение")])
+
+
+def scene_run(theme, x, y, w, h):
+    parts = [f'<rect x="{x + 10}" y="{y + 10}" width="{w - 20}" height="30" rx="6" fill="{theme["panel"]}"/>']
+    parts.append(glyph("run", x + 20, y + 16, 18, theme["muted"]))
+    css, cursor = "", x + 48
+    for index, char in enumerate("path"):
+        letter, width = text(char, cursor, y + 30, 14, 400, theme["ink"])
+        start = 8 + index * 7
+        css += f"@keyframes t{index}{{0%,{start}%{{opacity:0}}{start + 1}%,94%{{opacity:1}}to{{opacity:0}}}}.t{index}{{animation:t{index} 6s linear infinite}}"
+        parts.append(f'<g class="t{index}">{letter}</g>')
+        cursor += width
+    css += "@keyframes hit{0%,40%{opacity:0}46%,94%{opacity:1}to{opacity:0}}.hit{animation:hit 6s linear infinite}"
+    parts.append(style(css))
+    hit = (
+        f'<rect x="{x + 6}" y="{y + 50}" width="{w - 12}" height="32" rx="6" fill="{theme["selected"]}"/>'
+        f'<rect x="{x + 6}" y="{y + 58}" width="3" height="16" rx="1.5" fill="{theme["action"]}"/>'
+        + row(theme, x + 6, y + 50, w - 12, 34, "path", "Path", "Файловый менеджер")
+    )
+    parts.append(f'<g class="hit">{hit}</g>')
+    return "".join(parts)
+
+
+def scene_ctrl(theme, x, y, w, h):
+    parts = [style(
+        "@keyframes on{0%,18%{opacity:0}24%,68%{opacity:1}74%,to{opacity:0}}"
+        "@keyframes knob{0%,18%{transform:translateX(0)}24%,68%{transform:translateX(18px)}74%,to{transform:translateX(0)}}"
+        f".on{{animation:on 6s {EASE} infinite}}.knob{{animation:knob 6s {EASE} infinite}}.late{{animation-delay:1.2s}}"
+    )]
+    for index, title in enumerate(["Не беспокоить", "Ночной свет"]):
+        top = y + 10 + index * 38
+        label, _ = text(title, x + 20, top + 22, 14, 400, theme["ink"])
+        late = " late" if index else ""
+        tx = x + w - 20 - 38
+        parts.append(
+            label
+            + f'<rect x="{tx}" y="{top + 8}" width="38" height="20" rx="10" fill="{theme["edge"]}"/>'
+            f'<rect class="on{late}" x="{tx}" y="{top + 8}" width="38" height="20" rx="10" fill="{theme["action"]}" opacity="0"/>'
+            f'<circle class="knob{late}" cx="{tx + 10}" cy="{top + 18}" r="6" fill="{theme["paper"]}"/>'
+        )
+    return "".join(parts)
+
+
+def scene_shift(theme, x, y, w, h):
+    left, top, width, height = x + 12, y + 12, w - 24, h - 24
+    half, third = (width - 6) / 2, (width - 6) / 3
+    def window(wx, wy, ww, wh, active=False):
+        fill = theme["selected"] if active else theme["panel"]
+        return f'<rect x="{wx:g}" y="{wy:g}" width="{ww:g}" height="{wh:g}" rx="6" fill="{fill}"/>'
+    layouts = [
+        window(left, top, half, height, True) + window(left + half + 6, top, half, height),
+        window(left, top, third * 2, height, True) + window(left + third * 2 + 6, top, third, height),
+        window(left, top, half, height, True) + window(left + half + 6, top, half, (height - 6) / 2)
+        + window(left + half + 6, top + (height - 6) / 2 + 6, half, (height - 6) / 2),
+    ]
+    css = ""
+    for index in (1, 2):
+        a = index * 33
+        css += f"@keyframes l{index}{{0%,{a}%{{opacity:0}}{a + 3}%,{a + 30}%{{opacity:1}}{a + 33}%,to{{opacity:0}}}}.l{index}{{animation:l{index} 7.5s linear infinite}}"
+    css += "@keyframes l0{0%,33%{opacity:1}36%,96%{opacity:0}to{opacity:1}}.l0{animation:l0 7.5s linear infinite}"
+    parts = [style(css), f'<g class="l0">{layouts[0]}</g>']
+    parts += [f'<g class="l{index}" opacity="0">{layouts[index]}</g>' for index in (1, 2)]
+    return "".join(parts)
+
+
+def scene_flow(theme, x, y, w, h):
+    parts = [glyph("flow", x + 16, y + 16, 18, theme["ink"])]
+    title, _ = text("Проекты", x + 46, y + 30, 14, 400, theme["ink"])
+    count, _ = text("1 248 файлов", x + 46, y + 52, 12, 400, theme["muted"])
+    parts += [title, count, right_text("D:\\Архив", x + w - 16, y + 30, 13, theme["muted"])]
+    parts.append(style("@keyframes fill{0%{transform:scaleX(.04)}78%,to{transform:scaleX(1)}}.fill{animation:fill 7s cubic-bezier(.3,0,.2,1) infinite}"))
+    parts.append(progress(theme, x + 16, y + 72, w - 32, "fill", "transform:scaleX(.62)"))
+    return "".join(parts)
+
+
+def scene_srez(theme, x, y, w, h):
+    left, top, width, height = x + 28, y + 16, w - 140, h - 32
+    handles = "".join(
+        f'<rect x="{hx - 3:g}" y="{hy - 3:g}" width="6" height="6" rx="1.5" fill="{theme["action"]}"/>'
+        for hx in (left, left + width) for hy in (top, top + height)
+    )
+    return (
+        style(
+            "@keyframes grab{0%,6%{transform:scale(.25,.3)}46%,88%{transform:scale(1)}to{transform:scale(.25,.3)}}"
+            f".grab{{transform-box:fill-box;transform-origin:left top;animation:grab 6s {EASE} infinite}}"
+        )
+        + f'<rect x="{x + 8}" y="{y + 8}" width="{w - 16}" height="{h - 16}" rx="4" fill="{theme["panel"]}"/>'
+        f'<rect class="grab" x="{left:g}" y="{top:g}" width="{width:g}" height="{height:g}" fill="{theme["selected"]}" '
+        f'stroke="{theme["action"]}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
+        f'<g class="grab">{handles}</g>'
+    )
+
+
+def scene_hub(theme, x, y, w, h):
+    css = ""
+    parts = []
+    for index, (name, title) in enumerate([("path", "Path"), ("clip", "Clip"), ("srez", "Srez")]):
+        top = y + 4 + index * 30
+        a = 6 + index * 22
+        css += f"@keyframes u{index}{{0%,{a}%{{transform:scaleX(0)}}{a + 26}%,to{{transform:scaleX(1)}}}}.u{index}{{animation:u{index} 8s cubic-bezier(.3,0,.2,1) infinite}}"
+        parts.append(row(theme, x + 6, top, w - 12, 30, name, title, ""))
+        parts.append(progress(theme, x + w - 20 - 120, top + 13, 120, f"u{index}", "transform:scaleX(1)"))
+    return style(css) + "".join(parts)
+
+
+def scene_design(theme, x, y, w, h):
+    names = ["canvas", "paper", "selected", "edge", "action"]
+    size, gap = 56, 16
+    left = x + (w - len(names) * size - (len(names) - 1) * gap) / 2
+    step = 100 / len(names)
+    frames = "".join(
+        f"{index * step:.2f}%,{(index + 1) * step - 2:.2f}%{{transform:translateX({index * (size + gap)}px)}}"
+        for index in range(len(names))
+    )
+    parts = [style(f"@keyframes pick{{{frames}to{{transform:translateX(0)}}}}.pick{{animation:pick 9s {EASE} infinite}}")]
+    for index, name in enumerate(names):
+        parts.append(
+            f'<rect x="{left + index * (size + gap) + 0.5:g}" y="{y + 18.5}" width="{size - 1}" height="43" rx="6" '
+            f'fill="{theme[name]}" stroke="{theme["edge"]}"/>'
+        )
+    parts.append(f'<rect class="pick" x="{left + size / 2 - 8:g}" y="{y + 72}" width="16" height="3" rx="1.5" fill="{theme["action"]}"/>')
+    return "".join(parts)
+
+
+def scene_sdk(theme, x, y, w, h):
+    return rows_scene(theme, x, y, w, [(None, "native-ui", "Интерфейс"), (None, "native-contracts", "Протокол"), (None, "native-fs", "Файлы")])
+
+
+def scene_bridge(theme, x, y, w, h):
+    box_w, box_h, top = 112, 36, y + (h - 36) / 2
+    def box(bx, title):
+        label, width = text(title, 0, top + 23, 14, 400, theme["ink"])
+        return (
+            f'<rect x="{bx:g}" y="{top:g}" width="{box_w}" height="{box_h}" rx="6" fill="{theme["panel"]}"/>'
+            f'<g transform="translate({bx + (box_w - width) / 2:.2f} 0)">{label}</g>'
+        )
+    start, end = x + 20 + box_w + 12, x + w - 20 - box_w - 12
+    return (
+        style(
+            f"@keyframes frame{{0%,8%{{transform:translateX(0)}}42%,58%{{transform:translateX({end - start:g}px)}}92%,to{{transform:translateX(0)}}}}"
+            f".frame{{animation:frame 5s {EASE} infinite}}"
+        )
+        + box(x + 20, "Clip") + box(x + w - 20 - box_w, "Path")
+        + f'<rect x="{start:g}" y="{y + h / 2 - 0.5:g}" width="{end - start:g}" height="1" fill="{theme["edge"]}"/>'
+        f'<rect class="frame" x="{start - 5:g}" y="{y + h / 2 - 3:g}" width="10" height="6" rx="3" fill="{theme["action"]}"/>'
+    )
+
+
+def scene_benchmarks(theme, x, y, w, h):
+    css, parts = "", []
+    for index, (title, share) in enumerate([("Запуск", 0.42), ("Первое действие", 0.7), ("Память в покое", 0.55)]):
+        top = y + 4 + index * 30
+        label, _ = text(title, x + 20, top + 19, 14, 400, theme["ink"])
+        css += f"@keyframes b{index}{{0%,6%{{transform:scaleX(0)}}{40 + index * 8}%,to{{transform:scaleX({share})}}}}.b{index}{{animation:b{index} 7s cubic-bezier(.3,0,.2,1) infinite}}"
+        parts.append(label + progress(theme, x + 160, top + 13, w - 180, f"b{index}", f"transform:scaleX({share})"))
+    return style(css) + "".join(parts)
+
+
+def scene_website(theme, x, y, w, h):
+    return rows_scene(theme, x, y, w, [("path", "Path", "Файловый менеджер"), ("clip", "Clip", "История буфера обмена"), ("srez", "Srez", "Снимки экрана")])
+
+
+SCENES = {
+    "path": scene_path, "clip": scene_clip, "run": scene_run, "ctrl": scene_ctrl, "shift": scene_shift,
+    "flow": scene_flow, "srez": scene_srez, "hub": scene_hub, "design": scene_design, "sdk": scene_sdk,
+    "bridge": scene_bridge, "benchmarks": scene_benchmarks, "website": scene_website,
+}
 
 
 def org_banner(theme: dict) -> str:
     width, height = 1280, 400
     parts = [f'<rect width="{width}" height="{height}" rx="8" fill="{theme["canvas"]}"/>']
-    parts.append(mark(theme, 72, 112, 56))
-    word, _ = text("native.", 144, 157, 52, 700, theme["ink"], -1.4)
-    parts.append(word)
+    brand, _ = lockup(theme, 72, 168, 60)
+    parts.append(brand)
     for index, line in enumerate(["Утилиты для Windows 11 на Rust.", "Одна визуальная система, общий системный слой."]):
-        tagline, _ = text(line, 72, 222 + index * 30, 20, 400, theme["muted"])
+        tagline, _ = text(line, 72, 228 + index * 30, 20, 400, theme["muted"])
         parts.append(tagline)
-    panel_x, panel_y, panel_w = 760, 40, 448
-    panel_h = 16 + len(COMPONENTS) * 38
-    parts.append(
-        f'<rect x="{panel_x + 0.5}" y="{panel_y + 0.5}" width="{panel_w - 1}" height="{panel_h - 1}" rx="8" '
-        f'fill="{theme["paper"]}" stroke="{theme["rule"]}"/>'
-    )
+    panel_x, panel_y, panel_w, step = 760, 40, 448, 38
+    parts.append(panel(theme, panel_x, panel_y, panel_w, 16 + len(COMPONENTS) * step))
+    parts.append(selection(theme, panel_x + 8, panel_y + 9, panel_w - 16, step, len(COMPONENTS)))
     for index, (name, title, note) in enumerate(COMPONENTS):
-        parts.append(nav_row(theme, panel_x + 8, panel_y + 9 + index * 38, panel_w - 16, name, title, note, index == 0))
+        parts.append(row(theme, panel_x + 8, panel_y + 9 + index * step, panel_w - 16, step, name, title, note))
     return svg(width, height, "".join(parts), "native. — утилиты для Windows 11 на Rust")
 
 
-def repo_header(theme: dict, name: str, note: str) -> str:
+def repo_banner(theme: dict, name: str, title: str, note: str) -> str:
     width, height = 1280, 200
     parts = [f'<rect width="{width}" height="{height}" rx="8" fill="{theme["canvas"]}"/>']
-    parts.append(mark(theme, 72, 60, 44))
-    word, word_width = text("native.", 130, 95, 40, 700, theme["ink"], -1.0)
-    slash, slash_width = text("/", 130 + word_width + 14, 95, 40, 400, theme["disabled_text"])
-    repo, _ = text(name, 130 + word_width + 14 + slash_width + 12, 95, 40, 400, theme["muted"], -0.6)
+    brand, brand_width = lockup(theme, 72, 96, 40)
+    slash, slash_width = text("/", 72 + brand_width + 14, 96, 40, 400, theme["disabled_text"])
+    repo, _ = text(title.lower(), 72 + brand_width + 14 + slash_width + 12, 96, 40, 400, theme["muted"], -0.6)
     line, _ = text(note, 72, 146, 18, 400, theme["muted"])
-    parts += [word, slash, repo, line]
-    parts.append(glyph(name, width - 72 - 56, 72, 56, theme["disabled_text"]))
-    return svg(width, height, "".join(parts), f"native. / {name}")
+    parts += [brand, slash, repo, line]
+    panel_x, panel_y, panel_w, panel_h = 800, 51, 408, 98
+    parts.append(panel(theme, panel_x, panel_y, panel_w, panel_h))
+    parts.append(SCENES[name](theme, panel_x, panel_y, panel_w, panel_h))
+    return svg(width, height, "".join(parts), f"native. / {title.lower()}")
 
 
 def write(path: Path, content: str) -> None:
@@ -157,13 +391,14 @@ def main() -> None:
         theme = TOKENS[mode]
         write(BRAND / "logo" / f"mark-{mode}.svg", mark_icon(theme))
         write(BRAND / "logo" / f"wordmark-{mode}.svg", wordmark(theme))
+        write(BRAND / "logo" / f"avatar-{mode}.svg", avatar(theme))
         write(BRAND / "banners" / f"org-{mode}.svg", org_banner(theme))
-        count += 3
+        count += 4
         for name, title, _ in COMPONENTS + PLATFORM:
             write(BRAND / "icons" / f"{name}-{mode}.svg", component_icon(name, title, theme))
             count += 1
-        for name, title, note in PLATFORM:
-            write(BRAND / "banners" / f"{name}-{mode}.svg", repo_header(theme, title, note))
+        for name, title, note in COMPONENTS + PLATFORM:
+            write(BRAND / "banners" / f"{name}-{mode}.svg", repo_banner(theme, name, title, note))
             count += 1
     print(f"Собрано файлов: {count}")
 
