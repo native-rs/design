@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="64" viewBox="0 0 260 64" fill="none">
+  <defs>
+    <linearGradient id="wm-light" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F4F8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#wm-light)" stroke="#D8DCE3" stroke-width="1.5"/>
+  <rect x="17" y="17" width="13" height="13" rx="3.5" fill="#1F1F22"/>
+  <rect x="34" y="17" width="13" height="13" rx="3.5" fill="#181818" opacity="0.22"/>
+  <rect x="17" y="34" width="13" height="13" rx="3.5" fill="#181818" opacity="0.22"/>
+  <rect x="34" y="34" width="13" height="13" rx="3.5" fill="#181818"/>
+  <text x="80" y="45" font-family="Segoe UI Variable, Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#181818">native<tspan fill="#1F1F22">.</tspan></text>
+</svg>

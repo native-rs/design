@@ -1,28 +1,23 @@
-<p>
-  <picture>
-    <source media="(prefers-reduced-motion: no-preference)" srcset="media/showcase.webp" type="image/webp">
-    <img src="media/showcase.png" alt="Design — айдентика и интерфейсы native." width="1160">
-  </picture>
-</p>
+# native. Design System
 
-Знаки, цвета и правила, по которым узнаются разные приложения native. Здесь лежат материалы, из которых собраны обложки и README.
+Единая визуальная система экосистемы **native.** в стиле **Clean Native под Windows 11**: слои Mica / Mica Alt, чистые нейтральные светлые и темные поверхности без синего, контрастный графитовый акцент, типографика `Segoe UI Variable` (с фоллбеком на `Inter`), строгая геометрия и единая система иконок.
 
-**[Правила интерфейсов](INTERFACE.md)** · [Галерея знаков](marks/README.md) · [Исходники обложек](render/README.md)
+## Структура репозитория
 
-## Что готовим
+| Папка / файл | Назначение |
+| --- | --- |
+| `INTERFACE.md` | Спецификация стиля Clean Native Windows 11: поверхности, контраст, типографика, окна и анимации |
+| `tokens/native-ui.v2.json` | Единый источник правды по токенам (`light`, `dark`, `backdrop`, `icons`, `metrics`, `type`, `motion`) |
+| `tokens/export_css.py` | Генератор `tokens/native-ui.v2.css` (CSS-переменные + `prefers-color-scheme` + `prefers-reduced-motion`) |
+| `brand/generate_assets.py` | Воспроизводимый генератор логотипов, SVG-иконок всех компонентов и light/dark баннеров |
+| `brand/icons/` | Единые SVG-иконки (`light` и `dark`) для всех компонентов `native.` |
+| `brand/banners/` | Light/Dark баннеры организации в стиле Windows 11 Mica |
 
-- **Объёмные знаки.** Каждый логотип — отдельная 3D-модель со своей формой и материалом.
-- **Семейство обложек.** Графитовая типографика, светлая подача и заметное движение модели.
-- **Готовые файлы.** PNG для карточек и статичных обложек, WebP для плавной анимации.
+## Обновление ассетов и токенов
 
-## Пример
+```bash
+python3 tokens/export_css.py
+python3 brand/generate_assets.py
+```
 
-**От знака до анимированной обложки.** У каждого компонента есть отдельный 3D-рендер. На обложке поворачивается та же модель. В галерее собраны версии для карточек приложений и README.
-
-[Открыть галерею всех 3D-логотипов](./marks/README.md). Анимацию каждого компонента можно открыть из его README.
-
-## В составе native.
-
-[Website](https://github.com/native-rs/website)
-
-[Весь каталог](https://github.com/native-rs#компоненты)
+После обновления `tokens/native-ui.v2.json` синхронизируйте файл и SHA коммита в `native-rs/sdk/crates/native-ui/tokens/`.

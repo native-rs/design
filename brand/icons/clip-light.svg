@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="g-clip-light" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F4F8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g-clip-light)" stroke="#D8DCE3" stroke-width="1.5"/>
+  <rect x="3.2" y="3.2" width="57.6" height="57.6" rx="13.8" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1"/>
+  <rect x="20" y="19" width="24" height="29" rx="4" fill="#1F1F22" fill-opacity="0.14" stroke="#181818" stroke-width="2.2"/><rect x="26" y="15" width="12" height="6" rx="2" fill="#FFFFFF" stroke="#1F1F22" stroke-width="2.2"/><path d="M26 30h12M26 36h8" stroke="#181818" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
