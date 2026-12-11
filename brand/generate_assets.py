@@ -307,7 +307,7 @@ def banner_html(mode: str) -> str:
   }}
   .tile-selected {{
     background: {sel_bg};
-    border: 1.5px solid {sel_border};
+    border: 1px solid {mica_border};
   }}
   .tile-icon svg {{
     width: 44px;
@@ -316,14 +316,20 @@ def banner_html(mode: str) -> str:
   }}
   .tile-title {{
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 500;
     color: {pal["ink"]};
     margin-top: 2px;
   }}
   .tile-desc {{
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 400;
     color: {pal["muted"]};
+  }}
+  .meta-line {{
+    font-size: 12.5px;
+    font-weight: 400;
+    color: {pal["muted"]};
+    letter-spacing: 0.01em;
   }}
 </style>
 </head>
@@ -335,23 +341,14 @@ def banner_html(mode: str) -> str:
         <div class="wordmark">native<span>.</span></div>
       </div>
       <div class="subtitle">
-        Нативные компоненты Windows&nbsp;11 на Rust и GPUI — единая система Mica, чистая геометрия и нативная скорость.
+        Нативные компоненты Windows&nbsp;11 на Rust и GPUI в единой визуальной системе.
       </div>
-      <div class="pills">
-        <div class="pill">Clean Native Win11</div>
-        <div class="pill">Mica Alt</div>
-        <div class="pill">Rust + GPUI</div>
-        <div class="pill">Light &amp; Dark</div>
-      </div>
+      <div class="meta-line">Windows 11 · Rust · GPUI · Mica Alt</div>
     </div>
     <div class="mica-window">
       <div class="win-header">
         <div class="win-title">Экосистема native.</div>
-        <div class="win-dots">
-          <div class="win-dot"></div>
-          <div class="win-dot"></div>
-          <div class="win-dot"></div>
-        </div>
+        <div style="display:flex;gap:14px;color:{pal['muted']};font-size:11px;"><span>—</span><span>□</span><span>✕</span></div>
       </div>
       <div class="grid">
         {tiles_html}
