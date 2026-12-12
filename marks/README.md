@@ -1,8 +1,0 @@
-# Логотипы native.
-
-<table>
-<tr><td align="center"><a href="./native/logo.png"><img src="./native/logo.png" width="116" alt="native."><br>native.</a></td><td align="center"><a href="./srez/logo.png"><img src="./srez/logo.png" width="116" alt="srez"><br>srez</a></td><td align="center"><a href="./clip/logo.png"><img src="./clip/logo.png" width="116" alt="clip"><br>clip</a></td><td align="center"><a href="./path/logo.png"><img src="./path/logo.png" width="116" alt="path"><br>path</a></td></tr>
-<tr><td align="center"><a href="./flow/logo.png"><img src="./flow/logo.png" width="116" alt="flow"><br>flow</a></td><td align="center"><a href="./shift/logo.png"><img src="./shift/logo.png" width="116" alt="shift"><br>shift</a></td><td align="center"><a href="./ctrl/logo.png"><img src="./ctrl/logo.png" width="116" alt="ctrl"><br>ctrl</a></td><td align="center"><a href="./run/logo.png"><img src="./run/logo.png" width="116" alt="run"><br>run</a></td></tr>
-<tr><td align="center"><a href="./hub/logo.png"><img src="./hub/logo.png" width="116" alt="hub"><br>hub</a></td><td align="center"><a href="./bridge/logo.png"><img src="./bridge/logo.png" width="116" alt="bridge"><br>bridge</a></td><td align="center"><a href="./sdk/logo.png"><img src="./sdk/logo.png" width="116" alt="sdk"><br>sdk</a></td><td align="center"><a href="./design/logo.png"><img src="./design/logo.png" width="116" alt="design"><br>design</a></td></tr>
-<tr><td align="center"><a href="./website/logo.png"><img src="./website/logo.png" width="116" alt="website"><br>website</a></td><td align="center"><a href="./benchmarks/logo.png"><img src="./benchmarks/logo.png" width="116" alt="benchmarks"><br>benchmarks</a></td></tr>
-</table>
