@@ -1,4 +1,4 @@
-/* Generated from native-ui.v2.json (revision 2.4.0). Do not edit by hand. */
+/* Generated from native-ui.v2.json (revision 2.5.0). Do not edit by hand. */
 
 :root {
   --native-canvas: #F3F3F3;
@@ -10,9 +10,9 @@
   --native-disabled-text: #8C8C8C;
   --native-rule: #E5E5E5;
   --native-edge: #DCDCDC;
-  --native-hover: #EAEAEA;
+  --native-hover: #F2F2F2;
   --native-pressed: #E1E1E1;
-  --native-selected: #E9E9E9;
+  --native-selected: #DADADA;
   --native-focus: #3D3D3D;
   --native-disabled: #F5F5F5;
   --native-action: #2E2E30;
@@ -81,9 +81,9 @@
     --native-disabled-text: #6B6B6B;
     --native-rule: #2E2E2E;
     --native-edge: #3A3A3A;
-    --native-hover: #2B2B2B;
+    --native-hover: #252525;
     --native-pressed: #333333;
-    --native-selected: #2E2E2E;
+    --native-selected: #363636;
     --native-focus: #C8C8C8;
     --native-disabled: #242424;
     --native-action: #DCDCDC;
@@ -111,9 +111,9 @@
   --native-disabled-text: #8C8C8C;
   --native-rule: #E5E5E5;
   --native-edge: #DCDCDC;
-  --native-hover: #EAEAEA;
+  --native-hover: #F2F2F2;
   --native-pressed: #E1E1E1;
-  --native-selected: #E9E9E9;
+  --native-selected: #DADADA;
   --native-focus: #3D3D3D;
   --native-disabled: #F5F5F5;
   --native-action: #2E2E30;
@@ -140,9 +140,9 @@
   --native-disabled-text: #6B6B6B;
   --native-rule: #2E2E2E;
   --native-edge: #3A3A3A;
-  --native-hover: #2B2B2B;
+  --native-hover: #252525;
   --native-pressed: #333333;
-  --native-selected: #2E2E2E;
+  --native-selected: #363636;
   --native-focus: #C8C8C8;
   --native-disabled: #242424;
   --native-action: #DCDCDC;

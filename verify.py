@@ -44,6 +44,7 @@ def check_tokens():
         contrast(mode, "success", "success_fill", 4.5)
         contrast(mode, "warning", "warning_fill", 4.5)
         contrast(mode, "action", "selected", 3)
+        contrast(mode, "hover", "selected", 1.2)
 
 
 def outputs(root):
