@@ -38,9 +38,15 @@ def main() -> None:
     root_entries.append(("font-family", ", ".join(formatted)))
     for name in ("caption_size", "secondary_size", "body_size", "lead_size", "section_size", "heading_size"):
         root_entries.append((name, f"{t[name]}px"))
+    for name, val in t.items():
+        if name.startswith("weight_"):
+            root_entries.append((name, str(val)))
+    for name, val in data["backdrop"].items():
+        root_entries.append((f"backdrop_{name}", str(val)))
     for name, val in data["motion"].items():
         root_entries.append((name, f"{val}ms"))
 
+    light_entries = list(data["light"].items())
     dark_entries = [(name, val) for name, val in data["dark"].items()]
     reduced_motion_entries = [(name, "0ms") for name in data["motion"].keys()]
 
@@ -48,6 +54,7 @@ def main() -> None:
         f"/* Generated from native-ui.v2.json (revision {data['revision']}). Do not edit by hand. */",
         emit_block(":root", root_entries),
         "@media (prefers-color-scheme: dark) {\n" + emit_block(":root:not([data-theme='light'])", dark_entries, "  ") + "\n}",
+        emit_block("[data-theme='light']", light_entries),
         emit_block("[data-theme='dark']", dark_entries),
         "@media (prefers-reduced-motion: reduce) {\n" + emit_block(":root", reduced_motion_entries, "  ") + "\n}",
     ]) + "\n"

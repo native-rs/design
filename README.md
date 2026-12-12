@@ -3,7 +3,7 @@
   <img src="brand/banners/design-light.svg" alt="native. / design" width="100%">
 </picture>
 
-Визуальная система native.: токены, правила интерфейса и айдентика. Отсюда берут цвета, размеры и знаки все компоненты, SDK и сайт.
+Визуальная система native.: токены, правила интерфейса и айдентика. Здесь собраны правила для окон, установщиков и страниц проектов.
 
 ## Что где лежит
 
@@ -20,14 +20,27 @@
 ## Как обновлять
 
 ```bash
-pip install fonttools
+python3 -m pip install fonttools==4.61.1
 python3 tokens/export_css.py
 python3 brand/generate_assets.py
+python3 verify.py
 ```
 
 После изменения токенов поднимите `revision`, скопируйте `tokens/native-ui.v2.json` в `native-rs/sdk/crates/native-ui/tokens/` и запишите commit в `SOURCE` рядом. Баннеры и значки из `brand/` копируются в `media/` репозиториев, которые их показывают. Баннер анимирован внутри самого SVG, поэтому в README он подключается обычным `<picture>` с двумя темами.
 
 Сторонние материалы и их лицензии перечислены в [`brand/NOTICE.md`](brand/NOTICE.md).
+
+## Что проверяется
+
+`python3 verify.py` заново собирает графику и CSS во временной папке, сверяет содержимое, контраст обеих тем, статические версии Pack и настройки уменьшенного движения. Команда не меняет рабочие файлы.
+
+| Потребитель | Как получает изменения |
+| --- | --- |
+| SDK | Копия JSON вместе с указанием исходной ревизии |
+| Pack и Path | Снимки SDK внутри проекта. Обновляются отдельно после проверки SDK |
+| Срез и его Setup | Скрипт `scripts/sync-palette.py` в Срезе читает светлую тему и собирает палитру для `srez-ui` |
+| Сайт | Готовый CSS для будущего интерфейса |
+| GitHub | Для Pack используются `media/pack-icon-*.svg` и четыре варианта баннера. В профиле организации знаки лежат в `profile/media` |
 
 ## Знаки компонентов
 
@@ -40,6 +53,7 @@ python3 brand/generate_assets.py
 | Design | <img src="brand/icons/design-light.svg" width="32" height="32" alt=""> | <img src="brand/icons/design-dark.svg" width="32" height="32" alt=""> |
 | Flow | <img src="brand/icons/flow-light.svg" width="32" height="32" alt=""> | <img src="brand/icons/flow-dark.svg" width="32" height="32" alt=""> |
 | Hub | <img src="brand/icons/hub-light.svg" width="32" height="32" alt=""> | <img src="brand/icons/hub-dark.svg" width="32" height="32" alt=""> |
+| Pack | <img src="brand/icons/pack-light.svg" width="32" height="32" alt=""> | <img src="brand/icons/pack-dark.svg" width="32" height="32" alt=""> |
 | Path | <img src="brand/icons/path-light.svg" width="32" height="32" alt=""> | <img src="brand/icons/path-dark.svg" width="32" height="32" alt=""> |
 | Run | <img src="brand/icons/run-light.svg" width="32" height="32" alt=""> | <img src="brand/icons/run-dark.svg" width="32" height="32" alt=""> |
 | SDK | <img src="brand/icons/sdk-light.svg" width="32" height="32" alt=""> | <img src="brand/icons/sdk-dark.svg" width="32" height="32" alt=""> |

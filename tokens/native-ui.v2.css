@@ -54,6 +54,17 @@
   --native-lead-size: 14px;
   --native-section-size: 15px;
   --native-heading-size: 20px;
+  --native-weight-regular: 400;
+  --native-weight-medium: 500;
+  --native-weight-semibold: 600;
+  --native-weight-bold: 700;
+  --native-backdrop-default: mica_alt;
+  --native-backdrop-light-tint: #F3F3F3;
+  --native-backdrop-light-opacity: 0.85;
+  --native-backdrop-dark-tint: #202020;
+  --native-backdrop-dark-opacity: 0.85;
+  --native-backdrop-popup-light-opacity: 0.98;
+  --native-backdrop-popup-dark-opacity: 0.98;
   --native-control-ms: 90ms;
   --native-popup-ms: 130ms;
   --native-panel-ms: 160ms;
@@ -88,6 +99,35 @@
     --native-success: #6CCB5F;
     --native-success-fill: #1E3A24;
   }
+}
+
+[data-theme='light'] {
+  --native-canvas: #F3F3F3;
+  --native-paper: #FFFFFF;
+  --native-panel: #F3F3F3;
+  --native-raised: #FFFFFF;
+  --native-ink: #1A1A1A;
+  --native-muted: #5F5F5F;
+  --native-disabled-text: #8C8C8C;
+  --native-rule: #E5E5E5;
+  --native-edge: #DCDCDC;
+  --native-hover: #EAEAEA;
+  --native-pressed: #E1E1E1;
+  --native-selected: #E9E9E9;
+  --native-focus: #3D3D3D;
+  --native-disabled: #F5F5F5;
+  --native-action: #2E2E30;
+  --native-action-hover: #424245;
+  --native-action-pressed: #1F1F21;
+  --native-action-text: #FFFFFF;
+  --native-danger: #A62417;
+  --native-danger-fill: #FDE7E9;
+  --native-danger-hover: #FAD6DA;
+  --native-danger-pressed: #F4C2C7;
+  --native-warning: #9D5D00;
+  --native-warning-fill: #FFF4CE;
+  --native-success: #0F7B0F;
+  --native-success-fill: #DFF6DD;
 }
 
 [data-theme='dark'] {

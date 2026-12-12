@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+from string import Template
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -32,6 +33,7 @@ COMPONENTS = [
     ("run", "Run", "Запуск и поиск"),
     ("ctrl", "Ctrl", "Быстрые настройки"),
     ("shift", "Shift", "Раскладка окон"),
+    ("pack", "Pack", "Открывай, собирай и распаковывай ZIP"),
     ("flow", "Flow", "Копирование и перенос файлов"),
     ("srez", "Srez", "Снимки экрана и пометки"),
     ("hub", "Hub", "Установка и обновления"),
@@ -167,11 +169,13 @@ def rows_scene(theme: dict, x: float, y: float, width: float, items: list[tuple[
     return "".join(parts)
 
 
-def progress(theme: dict, x: float, y: float, width: float, name: str, css: str) -> str:
+def progress(theme: dict, x: float, y: float, width: float, name: str, fraction: float) -> str:
+    # Transform in local coordinates so renderers without transform-box never move the bar.
     return (
-        f'<rect x="{x:g}" y="{y:g}" width="{width:g}" height="3" rx="1.5" fill="{theme["rule"]}"/>'
-        f'<rect class="{name}" x="{x:g}" y="{y:g}" width="{width:g}" height="3" rx="1.5" fill="{theme["action"]}" '
-        f'style="transform-box:fill-box;transform-origin:left center;{css}"/>'
+        f'<g transform="translate({x:g} {y:g})">'
+        f'<rect width="{width:g}" height="3" rx="1.5" fill="{theme["rule"]}"/>'
+        f'<rect class="{name}" width="{width:g}" height="3" rx="1.5" fill="{theme["action"]}" '
+        f'transform="scale({fraction:g} 1)"/></g>'
     )
 
 
@@ -217,7 +221,7 @@ def scene_ctrl(theme, x, y, w, h):
         tx = x + w - 20 - 38
         parts.append(
             label
-            + f'<rect x="{tx}" y="{top + 8}" width="38" height="20" rx="10" fill="{theme["edge"]}"/>'
+            + f'<rect x="{tx}" y="{top + 8}" width="38" height="20" rx="10" fill="{theme["muted"]}"/>'
             f'<rect class="on{late}" x="{tx}" y="{top + 8}" width="38" height="20" rx="10" fill="{theme["action"]}" opacity="0"/>'
             f'<circle class="knob{late}" cx="{tx + 10}" cy="{top + 18}" r="6" fill="{theme["paper"]}"/>'
         )
@@ -228,8 +232,8 @@ def scene_shift(theme, x, y, w, h):
     left, top, width, height = x + 12, y + 12, w - 24, h - 24
     half, third = (width - 6) / 2, (width - 6) / 3
     def window(wx, wy, ww, wh, active=False):
-        fill = theme["selected"] if active else theme["panel"]
-        return f'<rect x="{wx:g}" y="{wy:g}" width="{ww:g}" height="{wh:g}" rx="6" fill="{fill}"/>'
+        fill = theme["edge"] if active else theme["panel"]
+        return f'<rect x="{wx:g}" y="{wy:g}" width="{ww:g}" height="{wh:g}" rx="6" fill="{fill}" stroke="{theme["edge"]}"/>'
     layouts = [
         window(left, top, half, height, True) + window(left + half + 6, top, half, height),
         window(left, top, third * 2, height, True) + window(left + third * 2 + 6, top, third, height),
@@ -252,7 +256,7 @@ def scene_flow(theme, x, y, w, h):
     count, _ = text("1 248 файлов", x + 46, y + 52, 12, 400, theme["muted"])
     parts += [title, count, right_text("D:\\Архив", x + w - 16, y + 30, 13, theme["muted"])]
     parts.append(style("@keyframes fill{0%{transform:scaleX(.04)}78%,to{transform:scaleX(1)}}.fill{animation:fill 7s cubic-bezier(.3,0,.2,1) infinite}"))
-    parts.append(progress(theme, x + 16, y + 72, w - 32, "fill", "transform:scaleX(.62)"))
+    parts.append(progress(theme, x + 16, y + 72, w - 32, "fill", 0.62))
     return "".join(parts)
 
 
@@ -260,17 +264,17 @@ def scene_srez(theme, x, y, w, h):
     left, top, width, height = x + 28, y + 16, w - 140, h - 32
     handles = "".join(
         f'<rect x="{hx - 3:g}" y="{hy - 3:g}" width="6" height="6" rx="1.5" fill="{theme["action"]}"/>'
-        for hx in (left, left + width) for hy in (top, top + height)
+        for hx in (0, width) for hy in (0, height)
     )
     return (
         style(
             "@keyframes grab{0%,6%{transform:scale(.25,.3)}46%,88%{transform:scale(1)}to{transform:scale(.25,.3)}}"
-            f".grab{{transform-box:fill-box;transform-origin:left top;animation:grab 6s {EASE} infinite}}"
+            f".grab{{animation:grab 6s {EASE} infinite}}"
         )
         + f'<rect x="{x + 8}" y="{y + 8}" width="{w - 16}" height="{h - 16}" rx="4" fill="{theme["panel"]}"/>'
-        f'<rect class="grab" x="{left:g}" y="{top:g}" width="{width:g}" height="{height:g}" fill="{theme["selected"]}" '
+        f'<g transform="translate({left:g} {top:g})"><g class="grab"><rect width="{width:g}" height="{height:g}" fill="{theme["selected"]}" '
         f'stroke="{theme["action"]}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
-        f'<g class="grab">{handles}</g>'
+        f'{handles}</g></g>'
     )
 
 
@@ -282,7 +286,7 @@ def scene_hub(theme, x, y, w, h):
         a = 6 + index * 22
         css += f"@keyframes u{index}{{0%,{a}%{{transform:scaleX(0)}}{a + 26}%,to{{transform:scaleX(1)}}}}.u{index}{{animation:u{index} 8s cubic-bezier(.3,0,.2,1) infinite}}"
         parts.append(row(theme, x + 6, top, w - 12, 30, name, title, ""))
-        parts.append(progress(theme, x + w - 20 - 120, top + 13, 120, f"u{index}", "transform:scaleX(1)"))
+        parts.append(progress(theme, x + w - 20 - 120, top + 13, 120, f"u{index}", 1))
     return style(css) + "".join(parts)
 
 
@@ -335,7 +339,7 @@ def scene_benchmarks(theme, x, y, w, h):
         top = y + 4 + index * 30
         label, _ = text(title, x + 20, top + 19, 14, 400, theme["ink"])
         css += f"@keyframes b{index}{{0%,6%{{transform:scaleX(0)}}{40 + index * 8}%,to{{transform:scaleX({share})}}}}.b{index}{{animation:b{index} 7s cubic-bezier(.3,0,.2,1) infinite}}"
-        parts.append(label + progress(theme, x + 160, top + 13, w - 180, f"b{index}", f"transform:scaleX({share})"))
+        parts.append(label + progress(theme, x + 160, top + 13, w - 180, f"b{index}", share))
     return style(css) + "".join(parts)
 
 
@@ -358,10 +362,13 @@ def org_banner(theme: dict) -> str:
     for index, line in enumerate(["Утилиты для Windows 11 на Rust.", "Одна визуальная система, общий системный слой."]):
         tagline, _ = text(line, 72, 228 + index * 30, 20, 400, theme["muted"])
         parts.append(tagline)
-    panel_x, panel_y, panel_w, step = 760, 40, 448, 38
+    panel_x, panel_w, step = 760, 448, 34
+    panel_y = (height - 16 - len(COMPONENTS) * step) // 2
     parts.append(panel(theme, panel_x, panel_y, panel_w, 16 + len(COMPONENTS) * step))
     parts.append(selection(theme, panel_x + 8, panel_y + 9, panel_w - 16, step, len(COMPONENTS)))
     for index, (name, title, note) in enumerate(COMPONENTS):
+        if name == "pack":
+            note = "Архиватор ZIP"
         parts.append(row(theme, panel_x + 8, panel_y + 9 + index * step, panel_w - 16, step, name, title, note))
     return svg(width, height, "".join(parts), "native. — утилиты для Windows 11 на Rust")
 
@@ -375,8 +382,12 @@ def repo_banner(theme: dict, name: str, title: str, note: str) -> str:
     line, _ = text(note, 72, 146, 18, 400, theme["muted"])
     parts += [brand, slash, repo, line]
     panel_x, panel_y, panel_w, panel_h = 800, 51, 408, 98
-    parts.append(panel(theme, panel_x, panel_y, panel_w, panel_h))
-    parts.append(SCENES[name](theme, panel_x, panel_y, panel_w, panel_h))
+    if name == "pack":
+        template = (BRAND / "scenes/pack.svg.in").read_text(encoding="utf-8").strip()
+        parts.append(Template(template).substitute(theme))
+    else:
+        parts.append(panel(theme, panel_x, panel_y, panel_w, panel_h))
+        parts.append(SCENES[name](theme, panel_x, panel_y, panel_w, panel_h))
     return svg(width, height, "".join(parts), f"native. / {title.lower()}")
 
 
@@ -398,7 +409,12 @@ def main() -> None:
             write(BRAND / "icons" / f"{name}-{mode}.svg", component_icon(name, title, theme))
             count += 1
         for name, title, note in COMPONENTS + PLATFORM:
-            write(BRAND / "banners" / f"{name}-{mode}.svg", repo_banner(theme, name, title, note))
+            banner = repo_banner(theme, name, title, note)
+            write(BRAND / "banners" / f"{name}-{mode}.svg", banner)
+            if name == "pack":
+                still = re.sub(r"<style>.*?</style>", "", banner, flags=re.S)
+                write(BRAND / "banners" / f"{name}-{mode}-still.svg", still)
+                count += 1
             count += 1
     print(f"Собрано файлов: {count}")
 

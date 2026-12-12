@@ -2,7 +2,7 @@
 
 Описание организации
 
-> Open-source Windows utilities. Written in Rust. Designed to work together.
+> Windows utilities. Written in Rust. Designed to work together.
 
 | Репозиторий | Описание | Темы |
 | --- | --- | --- |
@@ -10,6 +10,7 @@
 | `srez` | Capture a region, mark it up, or record it from one overlay on Windows. | windows, windows-11, screen-capture, rust, screen-recorder |
 | `clip` | Find the link, image, or file you copied earlier, right from Win + V. | windows, clipboard, clipboard-history, rust |
 | `path` | A Windows file manager built around the folders and files you work with every day. | windows, file-manager, rust |
+| `pack` | Inspect, create and extract ZIP archives in a standalone Windows app. | windows, zip, archive, rust |
 | `flow` | File transfers with clear progress, conflicts, and results. | windows, file-transfer, rust |
 | `shift` | Arrange Windows apps quickly and keep your workspace in order. | windows, window-management, keyboard-shortcuts, rust |
 | `ctrl` | A Windows control center for the settings you reach for most. | windows, control-center, desktop-utilities, rust |
