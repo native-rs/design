@@ -44,8 +44,6 @@
   --native-window-radius: 8px;
   --native-hairline-width: 1px;
   --native-focus-width: 2px;
-  --native-indicator-width: 3px;
-  --native-indicator-height: 16px;
   --native-progress-height: 3px;
   --native-compact-row-height: 26px;
   --native-menu-row-height: 32px;
@@ -60,7 +58,6 @@
   --native-sidebar-min-width: 160px;
   --native-sidebar-max-width: 420px;
   --native-rail-width: 56px;
-  --native-indicator-inset: 8px;
   --native-titlebar-compact-height: 32px;
   --native-address-height: 48px;
   --native-address-compact-height: 40px;
@@ -84,8 +81,6 @@
   --native-slider-thumb: 18px;
   --native-field-icon-size: 14px;
   --native-popup-gap: 4px;
-  --native-indicator-radius: 1.5px;
-  --native-indicator-joined-inset: 1px;
   --native-font-family: 'Segoe UI Variable', 'Segoe UI', 'Inter', sans-serif;
   --native-caption-size: 11px;
   --native-secondary-size: 12px;

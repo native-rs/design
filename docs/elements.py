@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Build docs/elements.html: every shared element of native. in both themes, from the tokens."""
 
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS = (ROOT / "tokens" / "native-ui.v2.css").read_text(encoding="utf-8")
-MARK = '<svg class="mark" viewBox="0 0 16 16"><rect x="1" y="3" width="9" height="3" rx="1.5"/><rect x="4" y="9" width="9" height="3" rx="1.5"/><circle cx="14" cy="4.5" r="1.5"/></svg>'
+sys.path.insert(0, str(ROOT / "tokens"))
+import export_css  # noqa: E402
+
+export_css.main()
+CSS = export_css.OUT.read_text(encoding="utf-8")
 
 STYLE = """
 * { box-sizing: border-box; margin: 0; }
@@ -20,19 +24,30 @@ h2 { font-size: var(--native-secondary-size); font-weight: 600; color: #fff; mar
 .title .caption { margin-left: auto; display: flex; }
 .title .caption span { width: 46px; height: var(--native-toolbar-height); display: grid; place-items: center; font-size: 10px; color: var(--native-muted); }
 .title .caption span:hover { background: var(--wash); }
-.mark { width: 16px; height: 16px; fill: var(--native-ink); }
-.band { display: flex; align-items: center; gap: var(--native-gap-xs); padding: 0 var(--native-gap-sm); background: var(--native-paper); border-top: 1px solid var(--native-rule); }
+.band { display: flex; align-items: center; gap: var(--native-gap-xs); padding: 0 var(--native-gap-sm); }
+.band.commands { border-bottom: 1px solid var(--native-rule); margin: calc(-1 * var(--native-gap-sm)) calc(-1 * var(--native-gap-sm)) var(--native-gap-xs); }
+.band .rule { width: 1px; height: 20px; background: var(--native-rule); margin: 0 var(--native-gap-xs); }
+.band .end { margin-left: auto; }
 .band.address { height: var(--native-address-height); }
 .band.commands { height: var(--native-command-bar-height); }
-.body { display: flex; border-top: 1px solid var(--native-rule); }
+.body { display: flex; }
+.body > .paper { border-top: 1px solid var(--native-rule); border-left: 1px solid var(--native-rule); display: flex; flex-direction: column; }
+.settings .body { border-top: 1px solid var(--native-rule); }
+.settings .body > .paper { border-top: 0; display: block; }
+.caption-row { height: var(--native-compact-height); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--native-gap-sm); margin-top: var(--native-gap-sm); color: var(--native-muted); font-size: var(--native-secondary-size); }
+.group-head { height: var(--native-compact-height); display: flex; align-items: center; gap: var(--native-gap-sm); padding: 0 var(--native-gap-sm); color: var(--native-muted); font-size: var(--native-secondary-size); }
+.group-head::after { content: ""; flex: 1; height: 1px; background: var(--native-rule); }
+.cols { height: var(--native-compact-height); display: flex; align-items: center; padding: 0 var(--native-gap-md) 0 44px; color: var(--native-muted); font-size: var(--native-secondary-size); border-bottom: 1px solid var(--native-rule); margin: 0 calc(-1 * var(--native-gap-sm)) var(--native-gap-xs); }
+.cols span:last-child { margin-left: auto; }
+.side .spacer { flex: 1; min-height: var(--native-gap-lg); }
+.side { display: flex !important; flex-direction: column; }
+.paper .status { margin: auto calc(-1 * var(--native-gap-sm)) calc(-1 * var(--native-gap-sm)); }
 .side { width: var(--native-sidebar-width); padding: var(--native-gap-sm); display: grid; gap: var(--native-nav-item-gap); align-content: start; }
 .nav { position: relative; height: var(--native-nav-item-height); display: flex; align-items: center; gap: var(--native-gap-md); padding: 0 var(--native-gap-md); border-radius: var(--native-control-radius); }
 .nav:hover, .row:hover, .item:hover, .tool:hover { background: var(--wash); }
 .nav.on, .row.on { background: var(--native-selected); }
-.nav.on { font-weight: 600; }
-.nav.on::before, .row.on::before { content: ""; position: absolute; left: 0; top: var(--native-indicator-inset); bottom: var(--native-indicator-inset); width: var(--native-indicator-width); border-radius: var(--native-indicator-radius); background: var(--native-action); }
-.row.on.joined-below::before { bottom: var(--native-indicator-joined-inset); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.row.on.joined-above::before { top: var(--native-indicator-joined-inset); border-top-left-radius: 0; border-top-right-radius: 0; }
+.row.on.joined-below { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.row.on.joined-above { border-top-left-radius: 0; border-top-right-radius: 0; }
 .glyph { width: var(--native-icon-size); height: var(--native-icon-size); border: 1.5px solid var(--native-muted); border-radius: 3px; flex: none; }
 .on > .glyph { border-color: var(--native-action); }
 .paper { flex: 1; background: var(--native-paper); padding: var(--native-gap-sm); min-width: 0; }
@@ -45,10 +60,12 @@ h2 { font-size: var(--native-secondary-size); font-weight: 600; color: #fff; mar
 .btn.primary { background: var(--native-action); color: var(--native-action-text); }
 .btn.primary:hover { background: var(--native-action-hover); }
 .btn.quiet { background: var(--wash); border-color: var(--native-edge); }
-.btn.quiet:hover { background: var(--native-pressed); }
+.btn.quiet:not(.off):hover { background: var(--native-pressed); }
 .btn.off { color: var(--native-muted); opacity: var(--native-wash-disabled-opacity); }
 .tool { height: var(--native-button-height); padding: 0 var(--native-gap-sm); display: inline-flex; align-items: center; gap: var(--native-gap-sm); border-radius: var(--native-control-radius); }
 .tool.on { background: var(--native-selected); }
+.address .field { background: var(--native-paper); border-color: transparent; color: var(--native-ink); }
+.field b { font-weight: 600; }
 .field { height: var(--native-button-height); flex: 1; display: flex; align-items: center; gap: var(--native-gap-sm); padding: 0 var(--native-gap-sm); border-radius: var(--native-control-radius); background: var(--wash); border: 1px solid var(--native-edge); color: var(--native-muted); }
 .field.focus { border-color: var(--native-focus); color: var(--native-ink); }
 .field .glyph { width: var(--native-field-icon-size); height: var(--native-field-icon-size); border-radius: 50%; }
@@ -66,6 +83,7 @@ h2 { font-size: var(--native-secondary-size); font-weight: 600; color: #fff; mar
 .slider::after { content: ""; position: absolute; top: 3px; left: calc(60% - 9px); width: var(--native-slider-thumb); height: var(--native-slider-thumb); border-radius: 50%; background: var(--native-paper); border: 1px solid var(--native-edge); }
 .meter { height: var(--native-progress-height); width: 160px; border-radius: 999px; background: linear-gradient(to right, var(--native-action) 42%, var(--native-pressed) 42%); }
 .settings .side { width: var(--native-settings-nav-width); padding: var(--native-gap-lg) var(--native-gap-md); }
+.settings .nav.on { font-weight: 600; }
 .settings .side b { font-size: var(--native-heading-size); font-weight: 600; padding: 0 var(--native-gap-sm) var(--native-gap-md); }
 .settings .side .field { margin-bottom: var(--native-gap-sm); flex: none; }
 .settings .paper { padding: var(--native-gap-lg) var(--native-gap-xl); }
@@ -79,20 +97,27 @@ h2 { font-size: var(--native-secondary-size); font-weight: 600; color: #fff; mar
 
 
 def window() -> str:
-    rows = [("Документы", "Папка", ""), ("Отчёт за год.docx", "48 КБ", "on joined-below"), ("Снимок.png", "1,2 МБ", "on joined-above"), ("Архив.7z", "310 МБ", ""), ("Заметки.txt", "2 КБ", "")]
-    nav = [("Главная", ""), ("Загрузки", "on"), ("Документы", ""), ("Этот компьютер", "")]
+    def row(name: str, size: str, state: str = "") -> str:
+        return f'<div class="row {state}"><i class="glyph"></i>{name}<span class="meta">{size}</span></div>'
+
+    def nav(name: str, state: str = "") -> str:
+        return f'<div class="nav {state}"><i class="glyph"></i>{name}</div>'
+
+    tool = '<span class="tool"><i class="glyph"></i></span>'
     return f"""<div class="window">
-<div class="title">{MARK}Path<div class="tab on" style="margin-left:12px">Загрузки</div><div class="tab">Документы</div><div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
-<div class="band address"><span class="tool"><i class="glyph"></i></span><div class="field"><i class="glyph"></i>Этот компьютер › Загрузки</div><div class="field focus" style="flex:0 0 200px"><i class="glyph"></i>Поиск</div></div>
-<div class="band commands"><span class="tool"><i class="glyph"></i>Создать</span><span class="tool"><i class="glyph"></i>Копировать</span><span class="tool on"><i class="glyph"></i>Вид</span><span class="tool" style="opacity:var(--native-wash-disabled-opacity);color:var(--native-muted)"><i class="glyph"></i>Вставить</span></div>
-<div class="body"><div class="side">{"".join(f'<div class="nav {c}"><i class="glyph"></i>{n}</div>' for n, c in nav)}</div>
-<div class="paper">{"".join(f'<div class="row {c}"><i class="glyph"></i>{n}<span class="meta">{m}</span></div>' for n, m, c in rows)}</div></div>
-<div class="status">Элементов: 5 · выбрано 2</div></div>"""
+<div class="title">Path<div class="tab" style="margin-left:24px">Документы</div><div class="tab on">Загрузки</div><div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="band address">{tool}{tool}{tool}<div class="field"><i class="glyph"></i>C: › Пользователи › <b>Загрузки</b></div>{tool}</div>
+<div class="body"><div class="side">{nav("Главная")}<div class="caption-row">Закреплённые<span>⌄</span></div>{nav("Рабочий стол")}{nav("Загрузки", "on")}{nav("Документы")}<div class="caption-row">Устройства<span>⌄</span></div>{nav("Локальный диск (C:)")}<div class="spacer"></div>{nav("Корзина")}{nav("Настройки")}</div>
+<div class="paper"><div class="band commands"><span class="tool"><i class="glyph"></i>Создать</span><i class="rule"></i>{tool}{tool}{tool}<i class="rule"></i><span class="tool"><i class="glyph"></i>Сортировка</span><span class="tool on"><i class="glyph"></i>Вид</span><span class="tool end">{'<i class="glyph"></i>'}</span></div>
+<div class="cols"><span>Имя</span><span>Размер</span></div>
+<div class="group-head">Сегодня 2</div>{row("Архив.7z", "310 МБ")}{row("Hub-Preview-Setup.exe", "17,8 МБ")}
+<div class="group-head">Вчера 5</div>{row("Снимок 1.png", "6,59 МБ")}{row("Снимок 2.png", "9,85 МБ", "on joined-below")}{row("Снимок 3.webp", "1,32 МБ", "on joined-above joined-below")}{row("Снимок 4.png", "7,99 МБ", "on joined-above")}{row("Заметки.txt", "2 КБ")}
+<div class="status">7 элементов · Выбрано 3 элемента · 19,1 МБ</div></div></div></div>"""
 
 
 def controls() -> str:
     return """<div class="loose">
-<button class="btn primary">Установить</button><button class="btn quiet">Отмена</button><button class="btn quiet off">Недоступно</button>
+<button class="btn primary">Установить</button><button class="btn quiet">Отмена</button><button class="btn quiet off" disabled>Недоступно</button>
 <span class="switch on">Вкл.<i></i></span><span class="switch">Выкл.<i></i></span><div class="slider"></div><div class="meter"></div>
 <div class="menu"><div class="item"><i class="glyph"></i>Открыть<kbd>Enter</kbd></div><div class="item hot"><i class="glyph"></i>Копировать<kbd>Ctrl+C</kbd></div><div class="item"><i class="glyph"></i>Отправить<kbd>›</kbd></div><div class="sep"></div><div class="item"><i class="glyph"></i>Свойства<kbd>Alt+Enter</kbd></div></div>
 </div>"""
@@ -101,7 +126,7 @@ def controls() -> str:
 def settings() -> str:
     nav = [("Общие", "on"), ("Вид", ""), ("Сочетания клавиш", ""), ("О программе", "")]
     return f"""<div class="window settings">
-<div class="title">{MARK}Срез<div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="title">Срез<div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
 <div class="body"><div class="side"><b>Настройки</b><div class="field"><i class="glyph"></i>Поиск в настройках</div>{"".join(f'<div class="nav {c}"><i class="glyph"></i>{n}</div>' for n, c in nav)}</div>
 <div class="paper"><h3>Общие</h3><div class="group">Запуск</div>
 <div class="setting"><i class="glyph"></i><div>Запускать при входе в Windows<p>Срез ждёт сочетание клавиш в фоне</p></div><span class="switch on">Вкл.<i></i></span></div>

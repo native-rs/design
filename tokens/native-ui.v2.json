@@ -92,8 +92,6 @@
     "window_radius": 8,
     "hairline_width": 1,
     "focus_width": 2,
-    "indicator_width": 3,
-    "indicator_height": 16,
     "progress_height": 3,
     "compact_row_height": 26,
     "menu_row_height": 32,
@@ -108,7 +106,6 @@
     "sidebar_min_width": 160,
     "sidebar_max_width": 420,
     "rail_width": 56,
-    "indicator_inset": 8,
     "titlebar_compact_height": 32,
     "address_height": 48,
     "address_compact_height": 40,
@@ -131,9 +128,7 @@
     "slider_track": 4,
     "slider_thumb": 18,
     "field_icon_size": 14,
-    "popup_gap": 4,
-    "indicator_radius": 1.5,
-    "indicator_joined_inset": 1
+    "popup_gap": 4
   },
   "type": {
     "family": "Segoe UI Variable",
