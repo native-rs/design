@@ -1,0 +1,349 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Элементы native.</title><style>/* Generated from native-ui.v2.json (revision 2.9.0). Do not edit by hand. */
+
+:root {
+  --native-canvas: #F3F3F3;
+  --native-paper: #FFFFFF;
+  --native-panel: #F3F3F3;
+  --native-raised: #FFFFFF;
+  --native-ink: #1A1A1A;
+  --native-muted: #5F5F5F;
+  --native-disabled-text: #8C8C8C;
+  --native-rule: #E5E5E5;
+  --native-edge: #DCDCDC;
+  --native-hover: #F2F2F2;
+  --native-pressed: #E1E1E1;
+  --native-selected: #DADADA;
+  --native-focus: #3D3D3D;
+  --native-disabled: #F5F5F5;
+  --native-action: #2E2E30;
+  --native-action-hover: #424245;
+  --native-action-pressed: #1F1F21;
+  --native-action-text: #FFFFFF;
+  --native-danger: #A62417;
+  --native-danger-fill: #FDE7E9;
+  --native-danger-hover: #FAD6DA;
+  --native-danger-pressed: #F4C2C7;
+  --native-warning: #9D5D00;
+  --native-warning-fill: #FFF4CE;
+  --native-success: #0F7B0F;
+  --native-success-fill: #DFF6DD;
+  --native-gap-xs: 4px;
+  --native-gap-sm: 8px;
+  --native-gap-md: 12px;
+  --native-gap-lg: 16px;
+  --native-gap-xl: 24px;
+  --native-button-height: 32px;
+  --native-compact-height: 28px;
+  --native-row-height: 32px;
+  --native-roomy-row-height: 40px;
+  --native-toolbar-height: 40px;
+  --native-sidebar-width: 220px;
+  --native-icon-size: 16px;
+  --native-control-radius: 6px;
+  --native-popup-radius: 8px;
+  --native-window-radius: 8px;
+  --native-hairline-width: 1px;
+  --native-focus-width: 2px;
+  --native-progress-height: 3px;
+  --native-compact-row-height: 26px;
+  --native-two-line-row-height: 54px;
+  --native-two-line-compact-row-height: 44px;
+  --native-tile-min-width: 260px;
+  --native-tile-height: 108px;
+  --native-menu-row-height: 32px;
+  --native-menu-compact-row-height: 28px;
+  --native-menu-item-radius: 4px;
+  --native-menu-edge: 8px;
+  --native-menu-scrollbar-gutter: 10px;
+  --native-menu-max-width: 440px;
+  --native-tab-height: 28px;
+  --native-tab-min-width: 72px;
+  --native-tab-max-width: 220px;
+  --native-sidebar-min-width: 160px;
+  --native-sidebar-max-width: 420px;
+  --native-rail-width: 56px;
+  --native-titlebar-compact-height: 32px;
+  --native-address-height: 48px;
+  --native-address-compact-height: 40px;
+  --native-command-bar-height: 44px;
+  --native-command-bar-compact-height: 38px;
+  --native-nav-item-height: 36px;
+  --native-nav-item-gap: 2px;
+  --native-settings-nav-width: 232px;
+  --native-settings-nav-strip-width: 60px;
+  --native-settings-nav-strip-below: 640px;
+  --native-settings-row-min-height: 54px;
+  --native-settings-row-padding: 12px;
+  --native-settings-section-gap: 20px;
+  --native-switch-width: 40px;
+  --native-switch-height: 20px;
+  --native-switch-thumb: 12px;
+  --native-switch-inset: 3px;
+  --native-slider-width: 220px;
+  --native-slider-height: 24px;
+  --native-slider-track: 4px;
+  --native-slider-thumb: 18px;
+  --native-field-icon-size: 14px;
+  --native-popup-gap: 4px;
+  --native-dialog-width: 440px;
+  --native-dialog-max-width: 560px;
+  --native-dialog-padding: 24px;
+  --native-window-min-width: 360px;
+  --native-window-min-height: 240px;
+  --native-sidebar-rail-below: 720px;
+  --native-command-labels-below: 560px;
+  --native-settings-stack-below: 480px;
+  --native-font-family: 'Segoe UI Variable', 'Segoe UI', 'Inter', sans-serif;
+  --native-caption-size: 11px;
+  --native-secondary-size: 12px;
+  --native-body-size: 13px;
+  --native-lead-size: 14px;
+  --native-section-size: 15px;
+  --native-heading-size: 20px;
+  --native-weight-regular: 400;
+  --native-weight-medium: 500;
+  --native-weight-semibold: 600;
+  --native-weight-bold: 700;
+  --native-backdrop-default: mica_alt;
+  --native-backdrop-light-tint: #F3F3F3;
+  --native-backdrop-light-opacity: 0.85;
+  --native-backdrop-dark-tint: #202020;
+  --native-backdrop-dark-opacity: 0.85;
+  --native-backdrop-popup-light-opacity: 0.98;
+  --native-backdrop-popup-dark-opacity: 0.98;
+  --native-wash-light-tint: #000000;
+  --native-wash-light-hover-opacity: 0.05;
+  --native-wash-dark-tint: #FFFFFF;
+  --native-wash-dark-hover-opacity: 0.04;
+  --native-wash-disabled-opacity: 0.55;
+  --native-control-ms: 90ms;
+  --native-popup-ms: 130ms;
+  --native-panel-ms: 160ms;
+  --native-highlight-ms: 120ms;
+  --native-submenu-delay-ms: 220ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --native-canvas: #202020;
+    --native-paper: #1C1C1C;
+    --native-panel: #202020;
+    --native-raised: #2C2C2C;
+    --native-ink: #F0F0F0;
+    --native-muted: #A0A0A0;
+    --native-disabled-text: #6B6B6B;
+    --native-rule: #2E2E2E;
+    --native-edge: #3A3A3A;
+    --native-hover: #252525;
+    --native-pressed: #333333;
+    --native-selected: #363636;
+    --native-focus: #C8C8C8;
+    --native-disabled: #242424;
+    --native-action: #DCDCDC;
+    --native-action-hover: #ECECEC;
+    --native-action-pressed: #C6C6C6;
+    --native-action-text: #1A1A1A;
+    --native-danger: #FF99A4;
+    --native-danger-fill: #442726;
+    --native-danger-hover: #54302F;
+    --native-danger-pressed: #643938;
+    --native-warning: #FCE100;
+    --native-warning-fill: #433519;
+    --native-success: #6CCB5F;
+    --native-success-fill: #1E3A24;
+  }
+}
+
+[data-theme='light'] {
+  --native-canvas: #F3F3F3;
+  --native-paper: #FFFFFF;
+  --native-panel: #F3F3F3;
+  --native-raised: #FFFFFF;
+  --native-ink: #1A1A1A;
+  --native-muted: #5F5F5F;
+  --native-disabled-text: #8C8C8C;
+  --native-rule: #E5E5E5;
+  --native-edge: #DCDCDC;
+  --native-hover: #F2F2F2;
+  --native-pressed: #E1E1E1;
+  --native-selected: #DADADA;
+  --native-focus: #3D3D3D;
+  --native-disabled: #F5F5F5;
+  --native-action: #2E2E30;
+  --native-action-hover: #424245;
+  --native-action-pressed: #1F1F21;
+  --native-action-text: #FFFFFF;
+  --native-danger: #A62417;
+  --native-danger-fill: #FDE7E9;
+  --native-danger-hover: #FAD6DA;
+  --native-danger-pressed: #F4C2C7;
+  --native-warning: #9D5D00;
+  --native-warning-fill: #FFF4CE;
+  --native-success: #0F7B0F;
+  --native-success-fill: #DFF6DD;
+}
+
+[data-theme='dark'] {
+  --native-canvas: #202020;
+  --native-paper: #1C1C1C;
+  --native-panel: #202020;
+  --native-raised: #2C2C2C;
+  --native-ink: #F0F0F0;
+  --native-muted: #A0A0A0;
+  --native-disabled-text: #6B6B6B;
+  --native-rule: #2E2E2E;
+  --native-edge: #3A3A3A;
+  --native-hover: #252525;
+  --native-pressed: #333333;
+  --native-selected: #363636;
+  --native-focus: #C8C8C8;
+  --native-disabled: #242424;
+  --native-action: #DCDCDC;
+  --native-action-hover: #ECECEC;
+  --native-action-pressed: #C6C6C6;
+  --native-action-text: #1A1A1A;
+  --native-danger: #FF99A4;
+  --native-danger-fill: #442726;
+  --native-danger-hover: #54302F;
+  --native-danger-pressed: #643938;
+  --native-warning: #FCE100;
+  --native-warning-fill: #433519;
+  --native-success: #6CCB5F;
+  --native-success-fill: #1E3A24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --native-control-ms: 0ms;
+    --native-popup-ms: 0ms;
+    --native-panel-ms: 0ms;
+    --native-highlight-ms: 0ms;
+    --native-submenu-delay-ms: 0ms;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 var(--native-body-size)/1.35 var(--native-font-family); background: #8a8a8a; padding: 24px; }
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(760px, 1fr)); gap: 24px; }
+.theme { color: var(--native-ink); display: grid; gap: 24px; align-content: start; }
+[data-theme] { --wash: rgb(0 0 0 / var(--native-wash-light-hover-opacity)); }
+[data-theme=dark] { --wash: rgb(255 255 255 / var(--native-wash-dark-hover-opacity)); }
+h2 { font-size: var(--native-secondary-size); font-weight: 600; color: #fff; margin-bottom: -16px; }
+.window { background: var(--native-canvas); border-radius: var(--native-window-radius); overflow: hidden; border: 1px solid var(--native-rule); }
+.title { height: var(--native-toolbar-height); display: flex; align-items: center; gap: var(--native-gap-sm); padding-left: var(--native-gap-md); font-weight: 600; }
+.title .caption { margin-left: auto; display: flex; }
+.title .caption span { width: 46px; height: var(--native-toolbar-height); display: grid; place-items: center; font-size: 10px; color: var(--native-muted); }
+.title .caption span:hover { background: var(--wash); }
+.band { display: flex; align-items: center; gap: var(--native-gap-xs); padding: 0 var(--native-gap-sm); }
+.band.commands { border-bottom: 1px solid var(--native-rule); margin: calc(-1 * var(--native-gap-sm)) calc(-1 * var(--native-gap-sm)) var(--native-gap-xs); }
+.band .rule { width: 1px; height: 20px; background: var(--native-rule); margin: 0 var(--native-gap-xs); }
+.band .end { margin-left: auto; }
+.band.address { height: var(--native-address-height); }
+.band.commands { height: var(--native-command-bar-height); }
+.body { display: flex; }
+.body > .paper { border-top: 1px solid var(--native-rule); border-left: 1px solid var(--native-rule); display: flex; flex-direction: column; }
+.settings .body { border-top: 1px solid var(--native-rule); }
+.settings .body > .paper { border-top: 0; display: block; }
+.caption-row { height: var(--native-compact-height); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--native-gap-sm); margin-top: var(--native-gap-sm); color: var(--native-muted); font-size: var(--native-secondary-size); }
+.group-head { height: var(--native-compact-height); display: flex; align-items: center; gap: var(--native-gap-sm); padding: 0 var(--native-gap-sm); color: var(--native-muted); font-size: var(--native-secondary-size); }
+.group-head::after { content: ""; flex: 1; height: 1px; background: var(--native-rule); }
+.cols { height: var(--native-compact-height); display: flex; align-items: center; padding: 0 var(--native-gap-md) 0 44px; color: var(--native-muted); font-size: var(--native-secondary-size); border-bottom: 1px solid var(--native-rule); margin: 0 calc(-1 * var(--native-gap-sm)) var(--native-gap-xs); }
+.cols span:last-child { margin-left: auto; }
+.side .spacer { flex: 1; min-height: var(--native-gap-lg); }
+.side { display: flex !important; flex-direction: column; }
+.paper .status { margin: auto calc(-1 * var(--native-gap-sm)) calc(-1 * var(--native-gap-sm)); }
+.side { width: var(--native-sidebar-width); padding: var(--native-gap-sm); display: grid; gap: var(--native-nav-item-gap); align-content: start; }
+.nav { position: relative; height: var(--native-nav-item-height); display: flex; align-items: center; gap: var(--native-gap-md); padding: 0 var(--native-gap-md); border-radius: var(--native-control-radius); }
+.nav:hover, .row:hover, .item:hover, .tool:hover { background: var(--wash); }
+.nav.on, .row.on { background: var(--native-selected); }
+.row.on.joined-below { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.row.on.joined-above { border-top-left-radius: 0; border-top-right-radius: 0; }
+.glyph { width: var(--native-icon-size); height: var(--native-icon-size); flex: none; display: flex; color: var(--native-ink); }
+.glyph svg { width: 100%; height: 100%; }
+.kind { width: var(--native-icon-size); height: var(--native-icon-size); flex: none; border-radius: 3px; background: var(--native-rule); }
+.paper { flex: 1; background: var(--native-paper); padding: var(--native-gap-sm); min-width: 0; }
+.row { position: relative; height: var(--native-row-height); display: flex; align-items: center; gap: var(--native-gap-md); padding: 0 var(--native-gap-md); border-radius: var(--native-control-radius); }
+.row .meta { margin-left: auto; color: var(--native-muted); font-size: var(--native-secondary-size); }
+.status { height: var(--native-compact-height); display: flex; align-items: center; padding: 0 var(--native-gap-md); color: var(--native-muted); font-size: var(--native-secondary-size); border-top: 1px solid var(--native-rule); }
+.tab { height: var(--native-tab-height); min-width: var(--native-tab-min-width); max-width: var(--native-tab-max-width); padding: 0 var(--native-gap-md); display: flex; align-items: center; border-radius: var(--native-control-radius) var(--native-control-radius) 0 0; align-self: end; font-weight: 400; }
+.tab.on { background: var(--native-paper); }
+.btn { height: var(--native-button-height); padding: 0 var(--native-gap-lg); display: inline-flex; align-items: center; gap: var(--native-gap-sm); border-radius: var(--native-control-radius); border: 1px solid transparent; font: inherit; color: inherit; }
+.btn.primary { background: var(--native-action); color: var(--native-action-text); }
+.btn.primary:hover { background: var(--native-action-hover); }
+.btn.quiet { background: var(--wash); border-color: var(--native-edge); }
+.btn.quiet:not(.off):hover { background: var(--native-pressed); }
+.btn.off { color: var(--native-muted); opacity: var(--native-wash-disabled-opacity); }
+.tool { height: var(--native-button-height); padding: 0 var(--native-gap-sm); display: inline-flex; align-items: center; gap: var(--native-gap-sm); border-radius: var(--native-control-radius); }
+.tool.on { background: var(--native-selected); }
+.address .field { background: var(--native-paper); border-color: transparent; color: var(--native-ink); }
+.field b { font-weight: 600; }
+.field { height: var(--native-button-height); flex: 1; display: flex; align-items: center; gap: var(--native-gap-sm); padding: 0 var(--native-gap-sm); border-radius: var(--native-control-radius); background: var(--wash); border: 1px solid var(--native-edge); color: var(--native-muted); }
+.field.focus { border-color: var(--native-focus); color: var(--native-ink); }
+.field .glyph { width: var(--native-field-icon-size); height: var(--native-field-icon-size); color: var(--native-muted); }
+.menu { width: 280px; background: var(--native-raised); border: 1px solid var(--native-rule); border-radius: var(--native-popup-radius); padding: var(--native-gap-xs); }
+.item { height: var(--native-menu-row-height); display: flex; align-items: center; gap: var(--native-gap-md); padding: 0 var(--native-gap-sm); border-radius: var(--native-menu-item-radius); }
+.item kbd { margin-left: auto; font: inherit; font-size: var(--native-secondary-size); color: var(--native-muted); }
+.item.hot { background: var(--wash); }
+.sep { height: 1px; background: var(--native-rule); margin: var(--native-gap-xs) 0; }
+.switch { display: inline-flex; align-items: center; gap: var(--native-gap-md); color: var(--native-muted); }
+.switch i { width: var(--native-switch-width); height: var(--native-switch-height); padding: 0 var(--native-switch-inset); display: flex; align-items: center; border: 1px solid var(--native-muted); border-radius: 999px; }
+.switch i::after { content: ""; width: var(--native-switch-thumb); height: var(--native-switch-thumb); border-radius: 50%; background: var(--native-muted); }
+.switch.on i { background: var(--native-selected); justify-content: flex-end; }
+.slider { position: relative; width: var(--native-slider-width); height: var(--native-slider-height); }
+.slider::before { content: ""; position: absolute; left: 9px; right: 9px; top: 10px; height: var(--native-slider-track); border-radius: 999px; background: linear-gradient(to right, var(--native-action) 60%, var(--native-pressed) 60%); }
+.slider::after { content: ""; position: absolute; top: 3px; left: calc(60% - 9px); width: var(--native-slider-thumb); height: var(--native-slider-thumb); border-radius: 50%; background: var(--native-paper); border: 1px solid var(--native-edge); }
+.meter { height: var(--native-progress-height); width: 160px; border-radius: 999px; background: linear-gradient(to right, var(--native-action) 42%, var(--native-pressed) 42%); }
+.settings .side { width: var(--native-settings-nav-width); padding: var(--native-gap-lg) var(--native-gap-md); }
+.settings .nav.on { font-weight: 600; }
+.settings .side b { font-size: var(--native-heading-size); font-weight: 600; padding: 0 var(--native-gap-sm) var(--native-gap-md); }
+.settings .side .field { margin-bottom: var(--native-gap-sm); flex: none; }
+.settings .paper { padding: var(--native-gap-lg) var(--native-gap-xl); }
+.settings h3 { font-size: var(--native-heading-size); font-weight: 600; }
+.group { padding: var(--native-settings-section-gap) 0 var(--native-gap-xs); font-weight: 600; }
+.setting { min-height: var(--native-settings-row-min-height); display: flex; align-items: center; gap: var(--native-gap-lg); padding: 10px var(--native-settings-row-padding); border-bottom: 1px solid var(--native-rule); }
+.setting p { color: var(--native-muted); font-size: var(--native-secondary-size); }
+.setting > :last-child { margin-left: auto; }
+.loose { display: flex; flex-wrap: wrap; gap: var(--native-gap-lg); align-items: flex-start; padding: var(--native-gap-lg); background: var(--native-paper); border-radius: var(--native-window-radius); }
+</style><body><div class="themes"><div class="theme" data-theme="light"><h2>Светлая: окно</h2><div class="window">
+<div class="title">Path<div class="tab" style="margin-left:24px">Документы</div><div class="tab on">Загрузки</div><div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="band address"><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M13.5 8.5a.5.5 0 0 0 0-1H3.8l4.03-3.63a.5.5 0 1 0-.66-.74l-5 4.5a.5.5 0 0 0 0 .74l5 4.5a.5.5 0 1 0 .66-.74L3.8 8.5z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 7.5a.5.5 0 1 0 0 1h9.7l-4.03 3.63a.5.5 0 1 0 .66.74l5-4.5a.5.5 0 0 0 0-.74l-5-4.5a.5.5 0 0 0-.66.74L12.2 7.5z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 13.5a.5.5 0 0 0 1 0V3.8l3.63 4.03a.5.5 0 0 0 .74-.66l-4.5-5a.5.5 0 0 0-.74 0l-4.5 5a.5.5 0 0 0 .74.66L7.5 3.8z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 9-3h-2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-1 0v1.53A5.99 5.99 0 0 0 2 8a6 6 0 0 0 11.98.54.5.5 0 0 0-1-.08A5 5 0 0 1 3 8"/></svg></i></span><div class="field"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.31 1.26a1 1 0 0 1 1.38 0l4.84 4.58c.3.28.47.68.47 1.1v5.56c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 9 12.5V10a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v2.5c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 2 12.5V6.93q.01-.63.47-1.09zM8 2 3.16 6.57a.5.5 0 0 0-.16.36v5.57c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V10c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v2.5c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V6.93a.5.5 0 0 0-.16-.36z"/></svg></i>C: › Пользователи › <b>Загрузки</b></div><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M11.02 11.73a5.5 5.5 0 1 1 .7-.7l3.13 3.12a.5.5 0 0 1-.7.7zM12 7.5a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0"/></svg></i></span></div>
+<div class="body"><div class="side"><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.31 1.26a1 1 0 0 1 1.38 0l4.84 4.58c.3.28.47.68.47 1.1v5.56c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 9 12.5V10a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v2.5c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 2 12.5V6.93q.01-.63.47-1.09zM8 2 3.16 6.57a.5.5 0 0 0-.16.36v5.57c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V10c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v2.5c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V6.93a.5.5 0 0 0-.16-.36z"/></svg></i>Главная</div><div class="caption-row">Закреплённые<span>⌄</span></div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h2v1H4.5a.5.5 0 0 0 0 1h7a.5.5 0 1 0 0-1H10v-1h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm5 10v1H7v-1zM3 4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg></i>Рабочий стол</div><div class="nav on"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 13h9a.5.5 0 0 1 .09 1H3.5a.5.5 0 0 1-.09-1zh9zM7.91 1H8a.5.5 0 0 1 .5.41v8.89l2.68-2.69a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.64l-.06.07-3.54 3.53a.5.5 0 0 1-.63.06l-.07-.06L4.1 8.32a.5.5 0 0 1 .64-.77l.07.06L7.5 10.3V1.5a.5.5 0 0 1 .41-.5H8z"/></svg></i>Загрузки</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 3c0-1.1.9-2 2-2h3.59c.4 0 .78.16 1.06.44l2.91 2.91c.28.28.44.67.44 1.06V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6H9.5A1.5 1.5 0 0 1 8 4.5V2zm4.5 3h2.3L9 2.2v2.3c0 .28.22.5.5.5m-4 3a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 10.5c0-.28.22-.5.5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m.5 1.5a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z"/></svg></i>Документы</div><div class="caption-row">Устройства<span>⌄</span></div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M13.85 7.85 11.9 3.73v-.01A1.2 1.2 0 0 0 10.75 3h-5.5a1.2 1.2 0 0 0-1.13.72L2.15 7.86Q2 8.16 2 8.5v2A1.5 1.5 0 0 0 3.5 12h9a1.5 1.5 0 0 0 1.5-1.5v-2q0-.33-.15-.65M5.25 4h5.5a.24.24 0 0 1 .23.14L12.34 7H3.66l1.36-2.86A.24.24 0 0 1 5.25 4M13 10.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 .5.5zm-1-1a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/></svg></i>Локальный диск (C:)</div><div class="spacer"></div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7 3h2a1 1 0 0 0-2 0M6 3a2 2 0 1 1 4 0h4a.5.5 0 0 1 0 1h-.56l-1.2 8.84A2.5 2.5 0 0 1 9.74 15h-3.5a2.5 2.5 0 0 1-2.48-2.16L2.57 4H2a.5.5 0 0 1 0-1zm1 3.5a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0zM9.5 6c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0v-5c0-.28.22-.5.5-.5m-4.74 6.7c.1.75.74 1.3 1.49 1.3h3.5a1.5 1.5 0 0 0 1.5-1.3L12.42 4H3.57z"/></svg></i>Корзина</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M7 8a1 1 0 1 1 2 0 1 1 0 0 1-2 0m3.62-3.6a.7.7 0 0 1-.83-.57l-.26-1.42a.4.4 0 0 0-.27-.28 6 6 0 0 0-2.52 0 .4.4 0 0 0-.27.29L6.2 3.83l-.03.11a.7.7 0 0 1-.9.43L3.9 3.88a.4.4 0 0 0-.38.1q-.86.96-1.26 2.17-.06.23.1.38l1.1.93a.7.7 0 0 1 0 1.08l-1.1.93q-.16.16-.1.38.4 1.21 1.26 2.17.17.16.38.1l1.36-.49.11-.03a.7.7 0 0 1 .83.57l.26 1.41q.05.23.27.29a6 6 0 0 0 2.52 0 .4.4 0 0 0 .27-.29l.26-1.41.03-.11a.7.7 0 0 1 .9-.43l1.37.49q.21.06.38-.1.86-.96 1.26-2.17a.4.4 0 0 0-.1-.38l-1.1-.93-.09-.08a.7.7 0 0 1 .08-1l1.1-.93q.18-.16.11-.38-.4-1.21-1.26-2.17a.4.4 0 0 0-.38-.1l-1.36.49zM4 4.98l.94.33a1.7 1.7 0 0 0 2.25-1.3l.18-.97a5 5 0 0 1 1.26 0l.18.97a1.7 1.7 0 0 0 2.25 1.3l.94-.33q.39.5.63 1.08l-.75.64a1.7 1.7 0 0 0 0 2.6l.75.64q-.24.59-.63 1.08l-.94-.33a1.7 1.7 0 0 0-2.25 1.3l-.18.97a5 5 0 0 1-1.26 0l-.18-.97a1.7 1.7 0 0 0-2.25-1.3l-.94.33q-.39-.5-.63-1.08l.75-.64a1.7 1.7 0 0 0 0-2.6l-.75-.64q.24-.58.63-1.08"/></svg></i>Настройки</div></div>
+<div class="paper"><div class="band commands"><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m.5 4a.5.5 0 0 0-1 0v2.5H5a.5.5 0 0 0 0 1h2.5V11a.5.5 0 0 0 1 0V8.5H11a.5.5 0 0 0 0-1H8.5z"/></svg></i>Создать</span><i class="rule"></i><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M11.78 1.08c.23.16.29.47.14.7L9.21 5.85l-.61-.91 2.48-3.72a.5.5 0 0 1 .7-.14m-.95 9.01q.32-.09.67-.09a2.5 2.5 0 1 1-1.57.55L8 7.65l-1.93 2.9a2.5 2.5 0 1 1-.9-.46l2.22-3.35-3.3-4.96a.5.5 0 0 1 .83-.56zM3 12.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0m7 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M5 6H3.5C2.67 6 2 6.67 2 7.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5V12h1v.5A2.5 2.5 0 0 1 7.5 15h-4A2.5 2.5 0 0 1 1 12.5v-5A2.5 2.5 0 0 1 3.5 5H5zm7.5-5A2.5 2.5 0 0 1 15 3.5v5a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 6 8.5v-5A2.5 2.5 0 0 1 8.5 1zm-4 1C7.67 2 7 2.67 7 3.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M9.5 1a.5.5 0 0 1 0 1h-1v12h1a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1h1V2h-1a.5.5 0 0 1 0-1zm-3 3h-3C2.67 4 2 4.67 2 5.5v5c0 .83.67 1.5 1.5 1.5h3v1h-3A2.5 2.5 0 0 1 1 10.5v-5A2.5 2.5 0 0 1 3.5 3h3zm6-1A2.5 2.5 0 0 1 15 5.5v5a2.5 2.5 0 0 1-2.5 2.5h-3v-1h3c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5h-3V3z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7 3h2a1 1 0 0 0-2 0M6 3a2 2 0 1 1 4 0h4a.5.5 0 0 1 0 1h-.56l-1.2 8.84A2.5 2.5 0 0 1 9.74 15h-3.5a2.5 2.5 0 0 1-2.48-2.16L2.57 4H2a.5.5 0 0 1 0-1zm1 3.5a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0zM9.5 6c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0v-5c0-.28.22-.5.5-.5m-4.74 6.7c.1.75.74 1.3 1.49 1.3h3.5a1.5 1.5 0 0 0 1.5-1.3L12.42 4H3.57z"/></svg></i></span><i class="rule"></i><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M4.85 2.15a.5.5 0 0 0-.7 0l-3 3a.5.5 0 1 0 .7.7L4 3.71v9.79a.5.5 0 0 0 1 0V3.7l2.15 2.15a.5.5 0 1 0 .7-.7zm6.3 11.71c.2.19.5.19.7 0l3-2.9a.5.5 0 1 0-.7-.72L12 12.32V2.5a.5.5 0 0 0-1 0v9.82l-2.15-2.08a.5.5 0 1 0-.7.72z"/></svg></i>Сортировка</span><span class="tool on"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 12a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2M3 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2M3 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg></i>Вид</span><span class="tool end"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.5c0-.28.22-.5.5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m2 4c0-.28.22-.5.5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m2 4c0-.28.22-.5.5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5"/></svg></i></span></div>
+<div class="cols"><span>Имя</span><span>Размер</span></div>
+<div class="group-head">Сегодня 2</div><div class="row "><i class="kind"></i>Архив.7z<span class="meta">310 МБ</span></div><div class="row "><i class="kind"></i>Hub-Preview-Setup.exe<span class="meta">17,8 МБ</span></div>
+<div class="group-head">Вчера 5</div><div class="row "><i class="kind"></i>Снимок 1.png<span class="meta">6,59 МБ</span></div><div class="row on joined-below"><i class="kind"></i>Снимок 2.png<span class="meta">9,85 МБ</span></div><div class="row on joined-above joined-below"><i class="kind"></i>Снимок 3.webp<span class="meta">1,32 МБ</span></div><div class="row on joined-above"><i class="kind"></i>Снимок 4.png<span class="meta">7,99 МБ</span></div><div class="row "><i class="kind"></i>Заметки.txt<span class="meta">2 КБ</span></div>
+<div class="status">7 элементов · Выбрано 3 элемента · 19,1 МБ</div></div></div></div><h2>Светлая: элементы</h2><div class="loose">
+<button class="btn primary">Установить</button><button class="btn quiet">Отмена</button><button class="btn quiet off" disabled>Недоступно</button>
+<span class="switch on">Вкл.<i></i></span><span class="switch">Выкл.<i></i></span><div class="slider"></div><div class="meter"></div>
+<div class="menu"><div class="item "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4.5v4.6l.92-1.6A3 3 0 0 1 5.52 6h6.4c-.21-.58-.77-1-1.42-1H7a.5.5 0 0 1-.35-.15l-1.71-1.7A.5.5 0 0 0 4.59 3H3.5C2.67 3 2 3.67 2 4.5M7.07 14H3.5A2.5 2.5 0 0 1 1 11.5v-7A2.5 2.5 0 0 1 3.5 2h1.09c.4 0 .78.16 1.06.44L7.2 4h3.29a2.5 2.5 0 0 1 2.46 2.04 2.5 2.5 0 0 1 1.7 3.71l-1.58 2.75a3 3 0 0 1-2.6 1.5zM5.52 7A2 2 0 0 0 3.8 8L2.2 10.75A1.5 1.5 0 0 0 3.5 13h6.98a2 2 0 0 0 1.73-1l1.59-2.75A1.5 1.5 0 0 0 12.5 7z"/></svg></i>Открыть<kbd>Enter</kbd></div><div class="item hot"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M5 6H3.5C2.67 6 2 6.67 2 7.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5V12h1v.5A2.5 2.5 0 0 1 7.5 15h-4A2.5 2.5 0 0 1 1 12.5v-5A2.5 2.5 0 0 1 3.5 5H5zm7.5-5A2.5 2.5 0 0 1 15 3.5v5a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 6 8.5v-5A2.5 2.5 0 0 1 8.5 1zm-4 1C7.67 2 7 2.67 7 3.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5z"/></svg></i>Копировать<kbd>Ctrl+C</kbd></div><div class="item "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M1.18 1.12a.5.5 0 0 1 .54-.07l13 6.5a.5.5 0 0 1 0 .9l-13 6.5a.5.5 0 0 1-.7-.6L2.98 8 1.02 1.65a.5.5 0 0 1 .16-.53M3.87 8.5l-1.55 5.03L13.38 8 2.32 2.47 3.87 7.5H9.5a.5.5 0 0 1 0 1z"/></svg></i>Отправить<kbd>›</kbd></div><div class="sep"></div><div class="item "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6 9.5A2 2 0 0 1 7.94 11h5.56a.5.5 0 0 1 .09 1H7.94a2 2 0 0 1-3.88 0H2.5a.5.5 0 0 1-.09-1h1.65A2 2 0 0 1 6 9.5m0 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m4-8A2 2 0 0 1 11.94 4h1.56a.5.5 0 0 1 .09 1h-1.65a2 2 0 0 1-3.88 0H2.5a.5.5 0 0 1-.09-1h5.65A2 2 0 0 1 10 2.5m0 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg></i>Свойства<kbd>Alt+Enter</kbd></div></div>
+</div><h2>Светлая: окно настроек</h2><div class="window settings">
+<div class="title">Срез<div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="body"><div class="side"><b>Настройки</b><div class="field"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M11.02 11.73a5.5 5.5 0 1 1 .7-.7l3.13 3.12a.5.5 0 0 1-.7.7zM12 7.5a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0"/></svg></i>Поиск в настройках</div><div class="nav on"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M7 8a1 1 0 1 1 2 0 1 1 0 0 1-2 0m3.62-3.6a.7.7 0 0 1-.83-.57l-.26-1.42a.4.4 0 0 0-.27-.28 6 6 0 0 0-2.52 0 .4.4 0 0 0-.27.29L6.2 3.83l-.03.11a.7.7 0 0 1-.9.43L3.9 3.88a.4.4 0 0 0-.38.1q-.86.96-1.26 2.17-.06.23.1.38l1.1.93a.7.7 0 0 1 0 1.08l-1.1.93q-.16.16-.1.38.4 1.21 1.26 2.17.17.16.38.1l1.36-.49.11-.03a.7.7 0 0 1 .83.57l.26 1.41q.05.23.27.29a6 6 0 0 0 2.52 0 .4.4 0 0 0 .27-.29l.26-1.41.03-.11a.7.7 0 0 1 .9-.43l1.37.49q.21.06.38-.1.86-.96 1.26-2.17a.4.4 0 0 0-.1-.38l-1.1-.93-.09-.08a.7.7 0 0 1 .08-1l1.1-.93q.18-.16.11-.38-.4-1.21-1.26-2.17a.4.4 0 0 0-.38-.1l-1.36.49zM4 4.98l.94.33a1.7 1.7 0 0 0 2.25-1.3l.18-.97a5 5 0 0 1 1.26 0l.18.97a1.7 1.7 0 0 0 2.25 1.3l.94-.33q.39.5.63 1.08l-.75.64a1.7 1.7 0 0 0 0 2.6l.75.64q-.24.59-.63 1.08l-.94-.33a1.7 1.7 0 0 0-2.25 1.3l-.18.97a5 5 0 0 1-1.26 0l-.18-.97a1.7 1.7 0 0 0-2.25-1.3l-.94.33q-.39-.5-.63-1.08l.75-.64a1.7 1.7 0 0 0 0-2.6l-.75-.64q.24-.58.63-1.08"/></svg></i>Общие</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m2.5 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M11.5 7a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M11 9.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m-.5 1.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M8 2a6 6 0 0 0-6 6c0 1.1.9 2 2 2 .7 0 1.09-.38 1.34-.63l.01-.02C5.6 9.11 5.72 9 6 9a1 1 0 0 1 1 1v1a3 3 0 0 0 3 3c1.33 0 2.35-.75 3.02-1.85.65-1.1.98-2.57.98-4.15a6 6 0 0 0-6-6M3 8a5 5 0 0 1 10 0c0 1.46-.3 2.74-.84 3.63Q11.36 12.98 10 13a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2c-.7 0-1.09.38-1.34.63l-.01.02C4.4 8.89 4.28 9 4 9a1 1 0 0 1-1-1"/></svg></i>Вид</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 10.5c0-.28.22-.5.5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3.25 7a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M10 6.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M6.25 7a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M13 6.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M5.25 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M9 8.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m2.25.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M1 4.75C1 3.78 1.78 3 2.75 3h10.5c.97 0 1.75.78 1.75 1.75v6.5c0 .97-.78 1.75-1.75 1.75H2.75C1.78 13 1 12.22 1 11.25zM2.75 4a.75.75 0 0 0-.75.75v6.5c0 .41.34.75.75.75h10.5c.41 0 .75-.34.75-.75v-6.5a.75.75 0 0 0-.75-.75z"/></svg></i>Сочетания клавиш</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"/></svg></i>О программе</div></div>
+<div class="paper"><h3>Общие</h3><div class="group">Запуск</div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M10.5 2.5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0zM13.74 4a.5.5 0 1 0-.5.87 6.5 6.5 0 1 1-6.49 0 .5.5 0 1 0-.5-.87 7.5 7.5 0 1 0 7.5 0"/></svg></i><div>Запускать при входе в Windows<p>Срез ждёт сочетание клавиш в фоне</p></div><span class="switch on">Вкл.<i></i></span></div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4.5V6h3.59a.5.5 0 0 0 .35-.15L7.29 4.5 5.94 3.15A.5.5 0 0 0 5.59 3H3.5C2.67 3 2 3.67 2 4.5m-1 0A2.5 2.5 0 0 1 3.5 2h2.09c.4 0 .78.16 1.06.44L8.2 4h4.29A2.5 2.5 0 0 1 15 6.5v5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 11.5zM2 7v4.5c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5H8.2L6.66 6.56A1.5 1.5 0 0 1 5.59 7z"/></svg></i><div>Папка для снимков<p>C:\Users\Sava\Pictures\Срез</p></div><button class="btn quiet">Изменить</button></div>
+<div class="group">Снимок</div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M14.24 1.76a2.6 2.6 0 0 0-3.71 0L2.66 9.64q-.57.57-.78 1.35l-.86 3.39a.5.5 0 0 0 .6.6l3.39-.86q.78-.21 1.35-.78l7.88-7.87a2.6 2.6 0 0 0 0-3.7m-3 .71a1.62 1.62 0 1 1 2.29 2.3l-.78.77-2.3-2.29zM9.75 3.96l2.3 2.29-6.4 6.39q-.37.37-.89.5l-2.57.67.66-2.57q.14-.52.51-.9z"/></svg></i><div>Толщина линии</div><div class="slider"></div></div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M5 6H3.5C2.67 6 2 6.67 2 7.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5V12h1v.5A2.5 2.5 0 0 1 7.5 15h-4A2.5 2.5 0 0 1 1 12.5v-5A2.5 2.5 0 0 1 3.5 5H5zm7.5-5A2.5 2.5 0 0 1 15 3.5v5a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 6 8.5v-5A2.5 2.5 0 0 1 8.5 1zm-4 1C7.67 2 7 2.67 7 3.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5z"/></svg></i><div>Копировать в буфер после снимка</div><span class="switch">Выкл.<i></i></span></div>
+</div></div></div></div><div class="theme" data-theme="dark"><h2>Тёмная: окно</h2><div class="window">
+<div class="title">Path<div class="tab" style="margin-left:24px">Документы</div><div class="tab on">Загрузки</div><div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="band address"><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M13.5 8.5a.5.5 0 0 0 0-1H3.8l4.03-3.63a.5.5 0 1 0-.66-.74l-5 4.5a.5.5 0 0 0 0 .74l5 4.5a.5.5 0 1 0 .66-.74L3.8 8.5z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 7.5a.5.5 0 1 0 0 1h9.7l-4.03 3.63a.5.5 0 1 0 .66.74l5-4.5a.5.5 0 0 0 0-.74l-5-4.5a.5.5 0 0 0-.66.74L12.2 7.5z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 13.5a.5.5 0 0 0 1 0V3.8l3.63 4.03a.5.5 0 0 0 .74-.66l-4.5-5a.5.5 0 0 0-.74 0l-4.5 5a.5.5 0 0 0 .74.66L7.5 3.8z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 8a5 5 0 0 1 9-3h-2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-1 0v1.53A5.99 5.99 0 0 0 2 8a6 6 0 0 0 11.98.54.5.5 0 0 0-1-.08A5 5 0 0 1 3 8"/></svg></i></span><div class="field"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.31 1.26a1 1 0 0 1 1.38 0l4.84 4.58c.3.28.47.68.47 1.1v5.56c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 9 12.5V10a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v2.5c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 2 12.5V6.93q.01-.63.47-1.09zM8 2 3.16 6.57a.5.5 0 0 0-.16.36v5.57c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V10c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v2.5c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V6.93a.5.5 0 0 0-.16-.36z"/></svg></i>C: › Пользователи › <b>Загрузки</b></div><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M11.02 11.73a5.5 5.5 0 1 1 .7-.7l3.13 3.12a.5.5 0 0 1-.7.7zM12 7.5a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0"/></svg></i></span></div>
+<div class="body"><div class="side"><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.31 1.26a1 1 0 0 1 1.38 0l4.84 4.58c.3.28.47.68.47 1.1v5.56c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 9 12.5V10a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v2.5c0 .83-.67 1.5-1.5 1.5h-2A1.5 1.5 0 0 1 2 12.5V6.93q.01-.63.47-1.09zM8 2 3.16 6.57a.5.5 0 0 0-.16.36v5.57c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V10c0-.83.67-1.5 1.5-1.5h1c.83 0 1.5.67 1.5 1.5v2.5c0 .28.22.5.5.5h2a.5.5 0 0 0 .5-.5V6.93a.5.5 0 0 0-.16-.36z"/></svg></i>Главная</div><div class="caption-row">Закреплённые<span>⌄</span></div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M4 2a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h2v1H4.5a.5.5 0 0 0 0 1h7a.5.5 0 1 0 0-1H10v-1h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm5 10v1H7v-1zM3 4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg></i>Рабочий стол</div><div class="nav on"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 13h9a.5.5 0 0 1 .09 1H3.5a.5.5 0 0 1-.09-1zh9zM7.91 1H8a.5.5 0 0 1 .5.41v8.89l2.68-2.69a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.64l-.06.07-3.54 3.53a.5.5 0 0 1-.63.06l-.07-.06L4.1 8.32a.5.5 0 0 1 .64-.77l.07.06L7.5 10.3V1.5a.5.5 0 0 1 .41-.5H8z"/></svg></i>Загрузки</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 3c0-1.1.9-2 2-2h3.59c.4 0 .78.16 1.06.44l2.91 2.91c.28.28.44.67.44 1.06V13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6H9.5A1.5 1.5 0 0 1 8 4.5V2zm4.5 3h2.3L9 2.2v2.3c0 .28.22.5.5.5m-4 3a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 10.5c0-.28.22-.5.5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m.5 1.5a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z"/></svg></i>Документы</div><div class="caption-row">Устройства<span>⌄</span></div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M13.85 7.85 11.9 3.73v-.01A1.2 1.2 0 0 0 10.75 3h-5.5a1.2 1.2 0 0 0-1.13.72L2.15 7.86Q2 8.16 2 8.5v2A1.5 1.5 0 0 0 3.5 12h9a1.5 1.5 0 0 0 1.5-1.5v-2q0-.33-.15-.65M5.25 4h5.5a.24.24 0 0 1 .23.14L12.34 7H3.66l1.36-2.86A.24.24 0 0 1 5.25 4M13 10.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 .5.5zm-1-1a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/></svg></i>Локальный диск (C:)</div><div class="spacer"></div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7 3h2a1 1 0 0 0-2 0M6 3a2 2 0 1 1 4 0h4a.5.5 0 0 1 0 1h-.56l-1.2 8.84A2.5 2.5 0 0 1 9.74 15h-3.5a2.5 2.5 0 0 1-2.48-2.16L2.57 4H2a.5.5 0 0 1 0-1zm1 3.5a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0zM9.5 6c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0v-5c0-.28.22-.5.5-.5m-4.74 6.7c.1.75.74 1.3 1.49 1.3h3.5a1.5 1.5 0 0 0 1.5-1.3L12.42 4H3.57z"/></svg></i>Корзина</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M7 8a1 1 0 1 1 2 0 1 1 0 0 1-2 0m3.62-3.6a.7.7 0 0 1-.83-.57l-.26-1.42a.4.4 0 0 0-.27-.28 6 6 0 0 0-2.52 0 .4.4 0 0 0-.27.29L6.2 3.83l-.03.11a.7.7 0 0 1-.9.43L3.9 3.88a.4.4 0 0 0-.38.1q-.86.96-1.26 2.17-.06.23.1.38l1.1.93a.7.7 0 0 1 0 1.08l-1.1.93q-.16.16-.1.38.4 1.21 1.26 2.17.17.16.38.1l1.36-.49.11-.03a.7.7 0 0 1 .83.57l.26 1.41q.05.23.27.29a6 6 0 0 0 2.52 0 .4.4 0 0 0 .27-.29l.26-1.41.03-.11a.7.7 0 0 1 .9-.43l1.37.49q.21.06.38-.1.86-.96 1.26-2.17a.4.4 0 0 0-.1-.38l-1.1-.93-.09-.08a.7.7 0 0 1 .08-1l1.1-.93q.18-.16.11-.38-.4-1.21-1.26-2.17a.4.4 0 0 0-.38-.1l-1.36.49zM4 4.98l.94.33a1.7 1.7 0 0 0 2.25-1.3l.18-.97a5 5 0 0 1 1.26 0l.18.97a1.7 1.7 0 0 0 2.25 1.3l.94-.33q.39.5.63 1.08l-.75.64a1.7 1.7 0 0 0 0 2.6l.75.64q-.24.59-.63 1.08l-.94-.33a1.7 1.7 0 0 0-2.25 1.3l-.18.97a5 5 0 0 1-1.26 0l-.18-.97a1.7 1.7 0 0 0-2.25-1.3l-.94.33q-.39-.5-.63-1.08l.75-.64a1.7 1.7 0 0 0 0-2.6l-.75-.64q.24-.58.63-1.08"/></svg></i>Настройки</div></div>
+<div class="paper"><div class="band commands"><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m.5 4a.5.5 0 0 0-1 0v2.5H5a.5.5 0 0 0 0 1h2.5V11a.5.5 0 0 0 1 0V8.5H11a.5.5 0 0 0 0-1H8.5z"/></svg></i>Создать</span><i class="rule"></i><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M11.78 1.08c.23.16.29.47.14.7L9.21 5.85l-.61-.91 2.48-3.72a.5.5 0 0 1 .7-.14m-.95 9.01q.32-.09.67-.09a2.5 2.5 0 1 1-1.57.55L8 7.65l-1.93 2.9a2.5 2.5 0 1 1-.9-.46l2.22-3.35-3.3-4.96a.5.5 0 0 1 .83-.56zM3 12.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0m7 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M5 6H3.5C2.67 6 2 6.67 2 7.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5V12h1v.5A2.5 2.5 0 0 1 7.5 15h-4A2.5 2.5 0 0 1 1 12.5v-5A2.5 2.5 0 0 1 3.5 5H5zm7.5-5A2.5 2.5 0 0 1 15 3.5v5a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 6 8.5v-5A2.5 2.5 0 0 1 8.5 1zm-4 1C7.67 2 7 2.67 7 3.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M9.5 1a.5.5 0 0 1 0 1h-1v12h1a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1h1V2h-1a.5.5 0 0 1 0-1zm-3 3h-3C2.67 4 2 4.67 2 5.5v5c0 .83.67 1.5 1.5 1.5h3v1h-3A2.5 2.5 0 0 1 1 10.5v-5A2.5 2.5 0 0 1 3.5 3h3zm6-1A2.5 2.5 0 0 1 15 5.5v5a2.5 2.5 0 0 1-2.5 2.5h-3v-1h3c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5h-3V3z"/></svg></i></span><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7 3h2a1 1 0 0 0-2 0M6 3a2 2 0 1 1 4 0h4a.5.5 0 0 1 0 1h-.56l-1.2 8.84A2.5 2.5 0 0 1 9.74 15h-3.5a2.5 2.5 0 0 1-2.48-2.16L2.57 4H2a.5.5 0 0 1 0-1zm1 3.5a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0zM9.5 6c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0v-5c0-.28.22-.5.5-.5m-4.74 6.7c.1.75.74 1.3 1.49 1.3h3.5a1.5 1.5 0 0 0 1.5-1.3L12.42 4H3.57z"/></svg></i></span><i class="rule"></i><span class="tool "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M4.85 2.15a.5.5 0 0 0-.7 0l-3 3a.5.5 0 1 0 .7.7L4 3.71v9.79a.5.5 0 0 0 1 0V3.7l2.15 2.15a.5.5 0 1 0 .7-.7zm6.3 11.71c.2.19.5.19.7 0l3-2.9a.5.5 0 1 0-.7-.72L12 12.32V2.5a.5.5 0 0 0-1 0v9.82l-2.15-2.08a.5.5 0 1 0-.7.72z"/></svg></i>Сортировка</span><span class="tool on"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 12a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2M3 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2M3 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2m5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg></i>Вид</span><span class="tool end"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 3.5c0-.28.22-.5.5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m2 4c0-.28.22-.5.5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m2 4c0-.28.22-.5.5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5"/></svg></i></span></div>
+<div class="cols"><span>Имя</span><span>Размер</span></div>
+<div class="group-head">Сегодня 2</div><div class="row "><i class="kind"></i>Архив.7z<span class="meta">310 МБ</span></div><div class="row "><i class="kind"></i>Hub-Preview-Setup.exe<span class="meta">17,8 МБ</span></div>
+<div class="group-head">Вчера 5</div><div class="row "><i class="kind"></i>Снимок 1.png<span class="meta">6,59 МБ</span></div><div class="row on joined-below"><i class="kind"></i>Снимок 2.png<span class="meta">9,85 МБ</span></div><div class="row on joined-above joined-below"><i class="kind"></i>Снимок 3.webp<span class="meta">1,32 МБ</span></div><div class="row on joined-above"><i class="kind"></i>Снимок 4.png<span class="meta">7,99 МБ</span></div><div class="row "><i class="kind"></i>Заметки.txt<span class="meta">2 КБ</span></div>
+<div class="status">7 элементов · Выбрано 3 элемента · 19,1 МБ</div></div></div></div><h2>Тёмная: элементы</h2><div class="loose">
+<button class="btn primary">Установить</button><button class="btn quiet">Отмена</button><button class="btn quiet off" disabled>Недоступно</button>
+<span class="switch on">Вкл.<i></i></span><span class="switch">Выкл.<i></i></span><div class="slider"></div><div class="meter"></div>
+<div class="menu"><div class="item "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4.5v4.6l.92-1.6A3 3 0 0 1 5.52 6h6.4c-.21-.58-.77-1-1.42-1H7a.5.5 0 0 1-.35-.15l-1.71-1.7A.5.5 0 0 0 4.59 3H3.5C2.67 3 2 3.67 2 4.5M7.07 14H3.5A2.5 2.5 0 0 1 1 11.5v-7A2.5 2.5 0 0 1 3.5 2h1.09c.4 0 .78.16 1.06.44L7.2 4h3.29a2.5 2.5 0 0 1 2.46 2.04 2.5 2.5 0 0 1 1.7 3.71l-1.58 2.75a3 3 0 0 1-2.6 1.5zM5.52 7A2 2 0 0 0 3.8 8L2.2 10.75A1.5 1.5 0 0 0 3.5 13h6.98a2 2 0 0 0 1.73-1l1.59-2.75A1.5 1.5 0 0 0 12.5 7z"/></svg></i>Открыть<kbd>Enter</kbd></div><div class="item hot"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M5 6H3.5C2.67 6 2 6.67 2 7.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5V12h1v.5A2.5 2.5 0 0 1 7.5 15h-4A2.5 2.5 0 0 1 1 12.5v-5A2.5 2.5 0 0 1 3.5 5H5zm7.5-5A2.5 2.5 0 0 1 15 3.5v5a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 6 8.5v-5A2.5 2.5 0 0 1 8.5 1zm-4 1C7.67 2 7 2.67 7 3.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5z"/></svg></i>Копировать<kbd>Ctrl+C</kbd></div><div class="item "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M1.18 1.12a.5.5 0 0 1 .54-.07l13 6.5a.5.5 0 0 1 0 .9l-13 6.5a.5.5 0 0 1-.7-.6L2.98 8 1.02 1.65a.5.5 0 0 1 .16-.53M3.87 8.5l-1.55 5.03L13.38 8 2.32 2.47 3.87 7.5H9.5a.5.5 0 0 1 0 1z"/></svg></i>Отправить<kbd>›</kbd></div><div class="sep"></div><div class="item "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6 9.5A2 2 0 0 1 7.94 11h5.56a.5.5 0 0 1 .09 1H7.94a2 2 0 0 1-3.88 0H2.5a.5.5 0 0 1-.09-1h1.65A2 2 0 0 1 6 9.5m0 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m4-8A2 2 0 0 1 11.94 4h1.56a.5.5 0 0 1 .09 1h-1.65a2 2 0 0 1-3.88 0H2.5a.5.5 0 0 1-.09-1h5.65A2 2 0 0 1 10 2.5m0 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg></i>Свойства<kbd>Alt+Enter</kbd></div></div>
+</div><h2>Тёмная: окно настроек</h2><div class="window settings">
+<div class="title">Срез<div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
+<div class="body"><div class="side"><b>Настройки</b><div class="field"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M11.02 11.73a5.5 5.5 0 1 1 .7-.7l3.13 3.12a.5.5 0 0 1-.7.7zM12 7.5a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0"/></svg></i>Поиск в настройках</div><div class="nav on"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4M7 8a1 1 0 1 1 2 0 1 1 0 0 1-2 0m3.62-3.6a.7.7 0 0 1-.83-.57l-.26-1.42a.4.4 0 0 0-.27-.28 6 6 0 0 0-2.52 0 .4.4 0 0 0-.27.29L6.2 3.83l-.03.11a.7.7 0 0 1-.9.43L3.9 3.88a.4.4 0 0 0-.38.1q-.86.96-1.26 2.17-.06.23.1.38l1.1.93a.7.7 0 0 1 0 1.08l-1.1.93q-.16.16-.1.38.4 1.21 1.26 2.17.17.16.38.1l1.36-.49.11-.03a.7.7 0 0 1 .83.57l.26 1.41q.05.23.27.29a6 6 0 0 0 2.52 0 .4.4 0 0 0 .27-.29l.26-1.41.03-.11a.7.7 0 0 1 .9-.43l1.37.49q.21.06.38-.1.86-.96 1.26-2.17a.4.4 0 0 0-.1-.38l-1.1-.93-.09-.08a.7.7 0 0 1 .08-1l1.1-.93q.18-.16.11-.38-.4-1.21-1.26-2.17a.4.4 0 0 0-.38-.1l-1.36.49zM4 4.98l.94.33a1.7 1.7 0 0 0 2.25-1.3l.18-.97a5 5 0 0 1 1.26 0l.18.97a1.7 1.7 0 0 0 2.25 1.3l.94-.33q.39.5.63 1.08l-.75.64a1.7 1.7 0 0 0 0 2.6l.75.64q-.24.59-.63 1.08l-.94-.33a1.7 1.7 0 0 0-2.25 1.3l-.18.97a5 5 0 0 1-1.26 0l-.18-.97a1.7 1.7 0 0 0-2.25-1.3l-.94.33q-.39-.5-.63-1.08l.75-.64a1.7 1.7 0 0 0 0-2.6l-.75-.64q.24-.58.63-1.08"/></svg></i>Общие</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M7.5 5.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m2.5 0a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M11.5 7a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M11 9.5a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1m-.5 1.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0M8 2a6 6 0 0 0-6 6c0 1.1.9 2 2 2 .7 0 1.09-.38 1.34-.63l.01-.02C5.6 9.11 5.72 9 6 9a1 1 0 0 1 1 1v1a3 3 0 0 0 3 3c1.33 0 2.35-.75 3.02-1.85.65-1.1.98-2.57.98-4.15a6 6 0 0 0-6-6M3 8a5 5 0 0 1 10 0c0 1.46-.3 2.74-.84 3.63Q11.36 12.98 10 13a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2c-.7 0-1.09.38-1.34.63l-.01.02C4.4 8.89 4.28 9 4 9a1 1 0 0 1-1-1"/></svg></i>Вид</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M3 10.5c0-.28.22-.5.5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3.25 7a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M10 6.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M6.25 7a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M13 6.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M5.25 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M9 8.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0m2.25.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5M1 4.75C1 3.78 1.78 3 2.75 3h10.5c.97 0 1.75.78 1.75 1.75v6.5c0 .97-.78 1.75-1.75 1.75H2.75C1.78 13 1 12.22 1 11.25zM2.75 4a.75.75 0 0 0-.75.75v6.5c0 .41.34.75.75.75h10.5c.41 0 .75-.34.75-.75v-6.5a.75.75 0 0 0-.75-.75z"/></svg></i>Сочетания клавиш</div><div class="nav "><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"/></svg></i>О программе</div></div>
+<div class="paper"><h3>Общие</h3><div class="group">Запуск</div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M10.5 2.5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0zM13.74 4a.5.5 0 1 0-.5.87 6.5 6.5 0 1 1-6.49 0 .5.5 0 1 0-.5-.87 7.5 7.5 0 1 0 7.5 0"/></svg></i><div>Запускать при входе в Windows<p>Срез ждёт сочетание клавиш в фоне</p></div><span class="switch on">Вкл.<i></i></span></div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4.5V6h3.59a.5.5 0 0 0 .35-.15L7.29 4.5 5.94 3.15A.5.5 0 0 0 5.59 3H3.5C2.67 3 2 3.67 2 4.5m-1 0A2.5 2.5 0 0 1 3.5 2h2.09c.4 0 .78.16 1.06.44L8.2 4h4.29A2.5 2.5 0 0 1 15 6.5v5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 1 11.5zM2 7v4.5c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5H8.2L6.66 6.56A1.5 1.5 0 0 1 5.59 7z"/></svg></i><div>Папка для снимков<p>C:\Users\Sava\Pictures\Срез</p></div><button class="btn quiet">Изменить</button></div>
+<div class="group">Снимок</div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M14.24 1.76a2.6 2.6 0 0 0-3.71 0L2.66 9.64q-.57.57-.78 1.35l-.86 3.39a.5.5 0 0 0 .6.6l3.39-.86q.78-.21 1.35-.78l7.88-7.87a2.6 2.6 0 0 0 0-3.7m-3 .71a1.62 1.62 0 1 1 2.29 2.3l-.78.77-2.3-2.29zM9.75 3.96l2.3 2.29-6.4 6.39q-.37.37-.89.5l-2.57.67.66-2.57q.14-.52.51-.9z"/></svg></i><div>Толщина линии</div><div class="slider"></div></div>
+<div class="setting"><i class="glyph"><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M5 6H3.5C2.67 6 2 6.67 2 7.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5V12h1v.5A2.5 2.5 0 0 1 7.5 15h-4A2.5 2.5 0 0 1 1 12.5v-5A2.5 2.5 0 0 1 3.5 5H5zm7.5-5A2.5 2.5 0 0 1 15 3.5v5a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 6 8.5v-5A2.5 2.5 0 0 1 8.5 1zm-4 1C7.67 2 7 2.67 7 3.5v5c0 .83.67 1.5 1.5 1.5h4c.83 0 1.5-.67 1.5-1.5v-5c0-.83-.67-1.5-1.5-1.5z"/></svg></i><div>Копировать в буфер после снимка</div><span class="switch">Выкл.<i></i></span></div>
+</div></div></div></div></div></body></html>

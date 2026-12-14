@@ -1,4 +1,4 @@
-/* Generated from native-ui.v2.json (revision 2.5.0). Do not edit by hand. */
+/* Generated from native-ui.v2.json (revision 2.9.0). Do not edit by hand. */
 
 :root {
   --native-canvas: #F3F3F3;
@@ -32,7 +32,7 @@
   --native-gap-md: 12px;
   --native-gap-lg: 16px;
   --native-gap-xl: 24px;
-  --native-button-height: 30px;
+  --native-button-height: 32px;
   --native-compact-height: 28px;
   --native-row-height: 32px;
   --native-roomy-row-height: 40px;
@@ -44,9 +44,55 @@
   --native-window-radius: 8px;
   --native-hairline-width: 1px;
   --native-focus-width: 2px;
-  --native-indicator-width: 3px;
-  --native-indicator-height: 16px;
   --native-progress-height: 3px;
+  --native-compact-row-height: 26px;
+  --native-two-line-row-height: 54px;
+  --native-two-line-compact-row-height: 44px;
+  --native-tile-min-width: 260px;
+  --native-tile-height: 108px;
+  --native-menu-row-height: 32px;
+  --native-menu-compact-row-height: 28px;
+  --native-menu-item-radius: 4px;
+  --native-menu-edge: 8px;
+  --native-menu-scrollbar-gutter: 10px;
+  --native-menu-max-width: 440px;
+  --native-tab-height: 28px;
+  --native-tab-min-width: 72px;
+  --native-tab-max-width: 220px;
+  --native-sidebar-min-width: 160px;
+  --native-sidebar-max-width: 420px;
+  --native-rail-width: 56px;
+  --native-titlebar-compact-height: 32px;
+  --native-address-height: 48px;
+  --native-address-compact-height: 40px;
+  --native-command-bar-height: 44px;
+  --native-command-bar-compact-height: 38px;
+  --native-nav-item-height: 36px;
+  --native-nav-item-gap: 2px;
+  --native-settings-nav-width: 232px;
+  --native-settings-nav-strip-width: 60px;
+  --native-settings-nav-strip-below: 640px;
+  --native-settings-row-min-height: 54px;
+  --native-settings-row-padding: 12px;
+  --native-settings-section-gap: 20px;
+  --native-switch-width: 40px;
+  --native-switch-height: 20px;
+  --native-switch-thumb: 12px;
+  --native-switch-inset: 3px;
+  --native-slider-width: 220px;
+  --native-slider-height: 24px;
+  --native-slider-track: 4px;
+  --native-slider-thumb: 18px;
+  --native-field-icon-size: 14px;
+  --native-popup-gap: 4px;
+  --native-dialog-width: 440px;
+  --native-dialog-max-width: 560px;
+  --native-dialog-padding: 24px;
+  --native-window-min-width: 360px;
+  --native-window-min-height: 240px;
+  --native-sidebar-rail-below: 720px;
+  --native-command-labels-below: 560px;
+  --native-settings-stack-below: 480px;
   --native-font-family: 'Segoe UI Variable', 'Segoe UI', 'Inter', sans-serif;
   --native-caption-size: 11px;
   --native-secondary-size: 12px;
@@ -65,9 +111,16 @@
   --native-backdrop-dark-opacity: 0.85;
   --native-backdrop-popup-light-opacity: 0.98;
   --native-backdrop-popup-dark-opacity: 0.98;
+  --native-wash-light-tint: #000000;
+  --native-wash-light-hover-opacity: 0.05;
+  --native-wash-dark-tint: #FFFFFF;
+  --native-wash-dark-hover-opacity: 0.04;
+  --native-wash-disabled-opacity: 0.55;
   --native-control-ms: 90ms;
   --native-popup-ms: 130ms;
   --native-panel-ms: 160ms;
+  --native-highlight-ms: 120ms;
+  --native-submenu-delay-ms: 220ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -164,5 +217,7 @@
     --native-control-ms: 0ms;
     --native-popup-ms: 0ms;
     --native-panel-ms: 0ms;
+    --native-highlight-ms: 0ms;
+    --native-submenu-delay-ms: 0ms;
   }
 }
