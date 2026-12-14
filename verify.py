@@ -57,6 +57,33 @@ def check_tokens():
             check(max(abs(a - b) for a, b in zip(mixed, under)) >= 8, f"{mode}: hover is not visible on {surface}")
 
 
+def ratio(a, b):
+    low, high = sorted((luminance(a), luminance(b)))
+    return (high + .05) / (low + .05)
+
+
+def check_profile():
+    """Accent presets, density and window materials a user's profile may choose from."""
+    check(re.fullmatch(r"\d+\.\d+\.\d+", DATA["release"]), "release is not a version")
+    roles = ("action", "action_hover", "action_pressed", "action_text")
+    for name, accent in DATA["accents"].items():
+        for mode in ("light", "dark"):
+            colors = accent[mode]
+            check(tuple(colors) == roles, f"{name}/{mode}: accent roles")
+            for role in roles[:3]:
+                check(ratio(colors["action_text"], colors[role]) >= 4.5, f"{name}/{mode}: text on {role}")
+            for surface in ("paper", "canvas", "selected"):
+                check(ratio(colors["action"], DATA[mode][surface]) >= 3, f"{name}/{mode}: accent on {surface}")
+    for mode in ("light", "dark"):
+        check(DATA["accents"]["graphite"][mode] == {r: DATA[mode][r] for r in roles}, "graphite is the default action")
+    for role, source in DATA["density"]["compact"].items():
+        metrics = DATA["metrics"]
+        check(metrics[source] <= metrics[role], f"compact {role} is larger than the regular one")
+    check(DATA["density"]["default"] == "comfortable", "density default")
+    check(DATA["backdrop"]["default"] in DATA["backdrop"]["materials"], "default material is not listed")
+    check("solid" in DATA["backdrop"]["materials"], "an opaque material must exist")
+
+
 def outputs(root):
     paths = [root / "tokens/native-ui.v2.css"]
     for folder in ("banners", "logo", "icons"):
@@ -98,4 +125,5 @@ def check_assets():
 
 if __name__ == "__main__":
     check_tokens()
+    check_profile()
     check_assets()

@@ -42,6 +42,8 @@ def main() -> None:
         if name.startswith("weight_"):
             root_entries.append((name, str(val)))
     for name, val in data["backdrop"].items():
+        if isinstance(val, list):
+            continue
         root_entries.append((f"backdrop_{name}", str(val)))
     for name, val in data["wash"].items():
         root_entries.append((f"wash_{name}", str(val)))
