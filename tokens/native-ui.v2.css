@@ -1,4 +1,4 @@
-/* Generated from native-ui.v2.json (revision 2.6.0). Do not edit by hand. */
+/* Generated from native-ui.v2.json (revision 2.7.0). Do not edit by hand. */
 
 :root {
   --native-canvas: #F3F3F3;
@@ -32,7 +32,7 @@
   --native-gap-md: 12px;
   --native-gap-lg: 16px;
   --native-gap-xl: 24px;
-  --native-button-height: 30px;
+  --native-button-height: 32px;
   --native-compact-height: 28px;
   --native-row-height: 32px;
   --native-roomy-row-height: 40px;
@@ -61,6 +61,31 @@
   --native-sidebar-max-width: 420px;
   --native-rail-width: 56px;
   --native-indicator-inset: 8px;
+  --native-titlebar-compact-height: 32px;
+  --native-address-height: 48px;
+  --native-address-compact-height: 40px;
+  --native-command-bar-height: 44px;
+  --native-command-bar-compact-height: 38px;
+  --native-nav-item-height: 36px;
+  --native-nav-item-gap: 2px;
+  --native-settings-nav-width: 232px;
+  --native-settings-nav-strip-width: 60px;
+  --native-settings-nav-strip-below: 640px;
+  --native-settings-row-min-height: 54px;
+  --native-settings-row-padding: 12px;
+  --native-settings-section-gap: 20px;
+  --native-switch-width: 40px;
+  --native-switch-height: 20px;
+  --native-switch-thumb: 12px;
+  --native-switch-inset: 3px;
+  --native-slider-width: 220px;
+  --native-slider-height: 24px;
+  --native-slider-track: 4px;
+  --native-slider-thumb: 18px;
+  --native-field-icon-size: 14px;
+  --native-popup-gap: 4px;
+  --native-indicator-radius: 1.5px;
+  --native-indicator-joined-inset: 1px;
   --native-font-family: 'Segoe UI Variable', 'Segoe UI', 'Inter', sans-serif;
   --native-caption-size: 11px;
   --native-secondary-size: 12px;
@@ -83,6 +108,7 @@
   --native-wash-light-hover-opacity: 0.05;
   --native-wash-dark-tint: #FFFFFF;
   --native-wash-dark-hover-opacity: 0.04;
+  --native-wash-disabled-opacity: 0.55;
   --native-control-ms: 90ms;
   --native-popup-ms: 130ms;
   --native-panel-ms: 160ms;
