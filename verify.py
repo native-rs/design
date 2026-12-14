@@ -45,6 +45,16 @@ def check_tokens():
         contrast(mode, "warning", "warning_fill", 4.5)
         contrast(mode, "action", "selected", 3)
         contrast(mode, "hover", "selected", 1.2)
+        # The hover wash laid over the paper gives the hover colour itself, so a row looks the same on every surface.
+        tint = bytes.fromhex(DATA["wash"][f"{mode}_tint"][1:])
+        alpha = DATA["wash"][f"{mode}_hover_opacity"]
+        for surface in ("paper", "canvas", "panel"):
+            under = bytes.fromhex(DATA[mode][surface][1:])
+            mixed = [round(u + (t - u) * alpha) for u, t in zip(under, tint)]
+            if surface == "paper":
+                want = bytes.fromhex(DATA[mode]["hover"][1:])
+                check(all(abs(a - b) <= 1 for a, b in zip(mixed, want)), f"{mode}: wash over paper is not hover")
+            check(max(abs(a - b) for a, b in zip(mixed, under)) >= 8, f"{mode}: hover is not visible on {surface}")
 
 
 def outputs(root):

@@ -1,4 +1,4 @@
-/* Generated from native-ui.v2.json (revision 2.5.0). Do not edit by hand. */
+/* Generated from native-ui.v2.json (revision 2.6.0). Do not edit by hand. */
 
 :root {
   --native-canvas: #F3F3F3;
@@ -47,6 +47,20 @@
   --native-indicator-width: 3px;
   --native-indicator-height: 16px;
   --native-progress-height: 3px;
+  --native-compact-row-height: 26px;
+  --native-menu-row-height: 32px;
+  --native-menu-compact-row-height: 28px;
+  --native-menu-item-radius: 4px;
+  --native-menu-edge: 8px;
+  --native-menu-scrollbar-gutter: 10px;
+  --native-menu-max-width: 440px;
+  --native-tab-height: 28px;
+  --native-tab-min-width: 72px;
+  --native-tab-max-width: 220px;
+  --native-sidebar-min-width: 160px;
+  --native-sidebar-max-width: 420px;
+  --native-rail-width: 56px;
+  --native-indicator-inset: 8px;
   --native-font-family: 'Segoe UI Variable', 'Segoe UI', 'Inter', sans-serif;
   --native-caption-size: 11px;
   --native-secondary-size: 12px;
@@ -65,9 +79,15 @@
   --native-backdrop-dark-opacity: 0.85;
   --native-backdrop-popup-light-opacity: 0.98;
   --native-backdrop-popup-dark-opacity: 0.98;
+  --native-wash-light-tint: #000000;
+  --native-wash-light-hover-opacity: 0.05;
+  --native-wash-dark-tint: #FFFFFF;
+  --native-wash-dark-hover-opacity: 0.04;
   --native-control-ms: 90ms;
   --native-popup-ms: 130ms;
   --native-panel-ms: 160ms;
+  --native-highlight-ms: 120ms;
+  --native-submenu-delay-ms: 220ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -164,5 +184,7 @@
     --native-control-ms: 0ms;
     --native-popup-ms: 0ms;
     --native-panel-ms: 0ms;
+    --native-highlight-ms: 0ms;
+    --native-submenu-delay-ms: 0ms;
   }
 }

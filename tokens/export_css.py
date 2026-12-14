@@ -43,6 +43,8 @@ def main() -> None:
             root_entries.append((name, str(val)))
     for name, val in data["backdrop"].items():
         root_entries.append((f"backdrop_{name}", str(val)))
+    for name, val in data["wash"].items():
+        root_entries.append((f"wash_{name}", str(val)))
     for name, val in data["motion"].items():
         root_entries.append((name, f"{val}ms"))
 
