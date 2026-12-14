@@ -98,11 +98,8 @@ h2 { font-size: var(--native-secondary-size); font-weight: 600; color: #fff; mar
 
 
 def icon(name: str) -> str:
-    for folder in ("native", "actions"):
-        path = ROOT / "icons" / folder / f"{name}.svg"
-        if path.exists():
-            return f'<i class="glyph">{path.read_text(encoding="utf-8").strip()}</i>'
-    raise FileNotFoundError(name)
+    path = ROOT / "icons" / "actions" / f"{name}.svg"
+    return f'<i class="glyph">{path.read_text(encoding="utf-8").strip()}</i>'
 
 
 def window() -> str:
@@ -118,9 +115,9 @@ def window() -> str:
 
     return f"""<div class="window">
 <div class="title">Path<div class="tab" style="margin-left:24px">Документы</div><div class="tab on">Загрузки</div><div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
-<div class="band address">{tool("arrow-left")}{tool("arrow-right")}{tool("arrow-up")}{tool("arrow-rotate-right")}<div class="field">{icon("house")}C: › Пользователи › <b>Загрузки</b></div>{tool("magnifier")}</div>
-<div class="body"><div class="side">{nav("Главная", "house")}<div class="caption-row">Закреплённые<span>⌄</span></div>{nav("Рабочий стол", "display")}{nav("Загрузки", "arrow-down-to-line", "on")}{nav("Документы", "file-text")}<div class="caption-row">Устройства<span>⌄</span></div>{nav("Локальный диск (C:)", "hard-drive")}<div class="spacer"></div>{nav("Корзина", "trash-bin")}{nav("Настройки", "gear")}</div>
-<div class="paper"><div class="band commands">{tool("circle-plus", "Создать")}<i class="rule"></i>{tool("scissors")}{tool("copy")}{tool("font-cursor")}{tool("trash-bin")}<i class="rule"></i>{tool("arrow-up-arrow-down", "Сортировка")}{tool("layout-cells", "Вид", "on")}{tool("funnel", "", "end")}</div>
+<div class="band address">{tool("arrow_left")}{tool("arrow_right")}{tool("arrow_up")}{tool("arrow_clockwise")}<div class="field">{icon("home")}C: › Пользователи › <b>Загрузки</b></div>{tool("search")}</div>
+<div class="body"><div class="side">{nav("Главная", "home")}<div class="caption-row">Закреплённые<span>⌄</span></div>{nav("Рабочий стол", "desktop")}{nav("Загрузки", "arrow_download", "on")}{nav("Документы", "document_text")}<div class="caption-row">Устройства<span>⌄</span></div>{nav("Локальный диск (C:)", "hard_drive")}<div class="spacer"></div>{nav("Корзина", "delete")}{nav("Настройки", "settings")}</div>
+<div class="paper"><div class="band commands">{tool("add_circle", "Создать")}<i class="rule"></i>{tool("cut")}{tool("copy")}{tool("rename")}{tool("delete")}<i class="rule"></i>{tool("arrow_sort", "Сортировка")}{tool("grid_dots", "Вид", "on")}{tool("filter", "", "end")}</div>
 <div class="cols"><span>Имя</span><span>Размер</span></div>
 <div class="group-head">Сегодня 2</div>{row("Архив.7z", "310 МБ")}{row("Hub-Preview-Setup.exe", "17,8 МБ")}
 <div class="group-head">Вчера 5</div>{row("Снимок 1.png", "6,59 МБ")}{row("Снимок 2.png", "9,85 МБ", "on joined-below")}{row("Снимок 3.webp", "1,32 МБ", "on joined-above joined-below")}{row("Снимок 4.png", "7,99 МБ", "on joined-above")}{row("Заметки.txt", "2 КБ")}
@@ -134,12 +131,12 @@ def controls() -> str:
     return f"""<div class="loose">
 <button class="btn primary">Установить</button><button class="btn quiet">Отмена</button><button class="btn quiet off" disabled>Недоступно</button>
 <span class="switch on">Вкл.<i></i></span><span class="switch">Выкл.<i></i></span><div class="slider"></div><div class="meter"></div>
-<div class="menu">{item("folder-open", "Открыть", "Enter")}{item("copy", "Копировать", "Ctrl+C", "hot")}{item("paper-plane", "Отправить", "›")}<div class="sep"></div>{item("sliders", "Свойства", "Alt+Enter")}</div>
+<div class="menu">{item("folder_open", "Открыть", "Enter")}{item("copy", "Копировать", "Ctrl+C", "hot")}{item("send", "Отправить", "›")}<div class="sep"></div>{item("options", "Свойства", "Alt+Enter")}</div>
 </div>"""
 
 
 def settings() -> str:
-    nav = [("Общие", "gear", "on"), ("Вид", "palette", ""), ("Сочетания клавиш", "keyboard", ""), ("О программе", "circle-info", "")]
+    nav = [("Общие", "settings", "on"), ("Вид", "color", ""), ("Сочетания клавиш", "keyboard", ""), ("О программе", "info", "")]
 
     def setting(glyph: str, title: str, note: str, control: str) -> str:
         note = f"<p>{note}</p>" if note else ""
@@ -148,12 +145,12 @@ def settings() -> str:
     folder = "C:\\Users\\Sava\\Pictures\\Срез"
     return f"""<div class="window settings">
 <div class="title">Срез<div class="caption"><span>—</span><span>☐</span><span>✕</span></div></div>
-<div class="body"><div class="side"><b>Настройки</b><div class="field">{icon("magnifier")}Поиск в настройках</div>{"".join(f'<div class="nav {c}">{icon(g)}{n}</div>' for n, g, c in nav)}</div>
+<div class="body"><div class="side"><b>Настройки</b><div class="field">{icon("search")}Поиск в настройках</div>{"".join(f'<div class="nav {c}">{icon(g)}{n}</div>' for n, g, c in nav)}</div>
 <div class="paper"><h3>Общие</h3><div class="group">Запуск</div>
 {setting("power", "Запускать при входе в Windows", "Срез ждёт сочетание клавиш в фоне", '<span class="switch on">Вкл.<i></i></span>')}
 {setting("folder", "Папка для снимков", folder, '<button class="btn quiet">Изменить</button>')}
 <div class="group">Снимок</div>
-{setting("pencil", "Толщина линии", "", '<div class="slider"></div>')}
+{setting("edit", "Толщина линии", "", '<div class="slider"></div>')}
 {setting("copy", "Копировать в буфер после снимка", "", '<span class="switch">Выкл.<i></i></span>')}
 </div></div></div>"""
 
