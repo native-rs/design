@@ -56,6 +56,7 @@ Design v1 (`release` 1.0.0 в токенах). Правила, по которы
 | --- | --- | --- |
 | `compact_row_height` | 26 | Строка списка в плотном режиме |
 | `two_line_row_height` / `two_line_compact_row_height` | 54 / 44 | Строка списка с подписью во вторую строку, обычная и плотная |
+| `tile_min_width` / `tile_height` | 260 / 108 | Плитка в сетке: наименьшая ширина и высота |
 | `menu_row_height` / `menu_compact_row_height` | 32 / 28 | Пункт меню, обычный и плотный |
 | `menu_item_radius` | 4 | Скругление подсветки пункта меню |
 | `menu_edge` | 8 | Отступ меню от края экрана |

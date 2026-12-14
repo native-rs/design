@@ -48,6 +48,8 @@
   --native-compact-row-height: 26px;
   --native-two-line-row-height: 54px;
   --native-two-line-compact-row-height: 44px;
+  --native-tile-min-width: 260px;
+  --native-tile-height: 108px;
   --native-menu-row-height: 32px;
   --native-menu-compact-row-height: 28px;
   --native-menu-item-radius: 4px;
