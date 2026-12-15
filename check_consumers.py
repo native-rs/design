@@ -35,11 +35,28 @@ def copies(name):
         yield "vendor/native-ui/tokens/native-ui.v2.json", "tokens/native-ui.v2.json"
     if name == "sdk":
         yield "crates/native-ui/tokens/desktop.v1.json", "tokens/desktop.v1.json"
+    if name in ("flow", "clip"):
+        yield "vendor/native-ui/tokens/desktop.v1.json", "tokens/desktop.v1.json"
     if name == "flow":
-        yield "assets/mark.svg", "brand/icons/flow-light.svg"
+        yield "assets/mark.svg", "brand/glyphs/flow.svg"
     if name in ("sdk", "pack", "path"):
         prefix = "vendor/native-sdk/" if name in ("pack", "path") else ""
         yield prefix + "crates/native-ui/tokens/native-ui.v2.json", "tokens/native-ui.v2.json"
+
+
+def expected_bytes(source, origin):
+    data = origin.read_bytes()
+    if source != "brand/glyphs/flow.svg":
+        return data
+    # The Windows shell mark uses the full 24px glyph, with a light outline
+    # for dark desktops. The README uses the framed 64px icon above.
+    prefix, path_marker, rest = data.partition(b"<path ")
+    path, close, suffix = rest.partition(b"/>")
+    if not path_marker or not close or suffix.strip() != b"</svg>":
+        raise ValueError(f"{source}: expected a single path for the shell mark")
+    return (prefix + path_marker + path +
+            b' stroke="#f3f3f3" stroke-width="1" stroke-linejoin="round"/>' +
+            b'<path fill="#1a1a1a" ' + path + close + suffix)
 
 
 def compare(root, repos):
@@ -57,7 +74,7 @@ def compare(root, repos):
                 issues.append(f"design/{source}: missing source")
             elif not path.is_file():
                 issues.append(f"{name}/{dest}: missing file")
-            elif path.read_bytes() != origin.read_bytes():
+            elif path.read_bytes() != expected_bytes(source, origin):
                 issues.append(f"{name}/{dest} differs from design/{source}")
     return count, issues
 
