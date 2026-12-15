@@ -32,7 +32,9 @@ def copies(name):
     if name == "website":
         yield "native-ui.v2.css", "tokens/native-ui.v2.css"
     if name in ("clip", "flow", "hub", "run"):
-        yield "ui/native-ui.v2.css", "tokens/native-ui.v2.css"
+        yield "vendor/native-ui/tokens/native-ui.v2.json", "tokens/native-ui.v2.json"
+    if name == "sdk":
+        yield "crates/native-ui/tokens/desktop.v1.json", "tokens/desktop.v1.json"
     if name == "flow":
         yield "assets/mark.svg", "brand/icons/flow-light.svg"
     if name in ("sdk", "pack", "path"):

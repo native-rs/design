@@ -31,6 +31,16 @@ def contrast(mode, text, backgrounds, minimum):
 
 
 def check_tokens():
+    desktop = json.loads((ROOT / "tokens/desktop.v1.json").read_text(encoding="utf-8"))
+    metrics = DATA["metrics"]
+    check(desktop["unit"] == "DIP" and desktop["schema_version"] == 1, "Invalid desktop units")
+    bar = desktop["srez"]
+    check(bar["bar_height"] == metrics["button_height"] + 2 * bar["inset"], "Capture bar clipping")
+    check(desktop["clip"]["thumbnail"] < metrics["two_line_row_height"], "Thumbnail clipping")
+    check(desktop["flow"]["padding"] == metrics["gap_xl"], "Transfer spacing")
+    demo = (ROOT / "docs/desktop.html").read_text(encoding="utf-8")
+    embedded = json.JSONDecoder().raw_decode(demo.split("const T=", 1)[1])[0]
+    check(embedded == DATA, "Refresh desktop.html with the current Design tokens")
     check(DATA["light"].keys() == DATA["dark"].keys(), "Different palette keys")
     for mode in ("light", "dark"):
         for color in DATA[mode].values():
