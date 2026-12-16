@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "kind": "candidate",
+  "source": {
+    "repo": "hub",
+    "ref": "250d5d25933850fc9b5dbd6bb01c9cf15e8f0b3c",
+    "commit": "250d5d25933850fc9b5dbd6bb01c9cf15e8f0b3c"
+  },
+  "vendor": [
+    {
+      "upstream": "design",
+      "upstream_commit": "1110662dba02dd8f8c69f3b5aa2e2d4c8958c7a9",
+      "upstream_path": "tokens/native-ui.v2.json",
+      "path": "vendor/native-ui/tokens/native-ui.v2.json",
+      "sha256": "aa959a2505d428971e59d963632845c19a0c45539a26dc8852dbae8cfbdc2072"
+    },
+    {
+      "upstream": "sdk",
+      "upstream_commit": "ccadc6fbf1c8bf033fbdd33ab2f62f9b6eeed075",
+      "upstream_path": "crates/native-ui/tokens/native-ui.v2.json",
+      "path": "vendor/native-ui/tokens/native-ui.v2.json",
+      "sha256": "aa959a2505d428971e59d963632845c19a0c45539a26dc8852dbae8cfbdc2072"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Hub.exe",
+      "kind": "app",
+      "sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb"
+    },
+    {
+      "name": "Hub-Preview-Setup-0.6.7-x64.exe",
+      "kind": "installer",
+      "sha256": "f3c09554ef05ac2d795b037a7648d41cdff0215ae94ef597cb667113d8f93c6d"
+    }
+  ],
+  "checks": [
+    {
+      "artifact": "Hub.exe",
+      "id": "ui",
+      "status": "not_run",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "250d5d25933850fc9b5dbd6bb01c9cf15e8f0b3c",
+      "scope": "Candidate test exercised the new wizard and launched this unchanged app binary, not a fresh app-area UI suite."
+    },
+    {
+      "artifact": "Hub.exe",
+      "id": "keyboard",
+      "status": "not_run",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "250d5d25933850fc9b5dbd6bb01c9cf15e8f0b3c",
+      "scope": "No full keyboard/focus assertions on these exact assets."
+    },
+    {
+      "artifact": "Hub.exe",
+      "id": "theme",
+      "status": "not_run",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "250d5d25933850fc9b5dbd6bb01c9cf15e8f0b3c",
+      "scope": "No exact dark/light/High Contrast matrix."
+    },
+    {
+      "artifact": "Hub.exe",
+      "id": "scale",
+      "status": "not_run",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "250d5d25933850fc9b5dbd6bb01c9cf15e8f0b3c",
+      "scope": "No 100%/150% physical Windows 11 acceptance."
+    },
+    {
+      "artifact": "Hub-Preview-Setup-0.6.7-x64.exe",
+      "id": "installer",
+      "status": "pass",
+      "subject_sha256": "f3c09554ef05ac2d795b037a7648d41cdff0215ae94ef597cb667113d8f93c6d",
+      "source_commit": "250d5d25933850fc9b5dbd6bb01c9cf15e8f0b3c",
+      "evidence": "https://github.com/native-rs/hub/actions/runs/49797268221",
+      "scope": "Windows Server candidate V3: legacy/Preview upgrade, sticky settings and branded icon. Not physical rounding or published."
+    }
+  ]
+}
