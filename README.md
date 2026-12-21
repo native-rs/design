@@ -14,7 +14,7 @@
 | Путь | Назначение |
 | --- | --- |
 | [`INTERFACE.md`](INTERFACE.md) | Правила интерфейса: поверхности, состояния, размеры, значки, айдентика |
-| [`tokens/native-ui.v2.json`](tokens/native-ui.v2.json) | Источник правды: темы `light` и `dark`, `accents`, `density`, `backdrop`, `metrics`, `type`, `motion`; `release` — версия Design |
+| [`tokens/native-ui.v2.json`](tokens/native-ui.v2.json) | Источник правды: темы `light` и `dark`, `accents`, `apps`, `density`, `backdrop`, `metrics`, `type`, `motion`; `release` — версия Design |
 | [`tokens/CONTROLS.md`](tokens/CONTROLS.md) | Каталог общих элементов: устройство, клавиатура, масштаб, узкое окно, профиль оформления |
 | [`icons/actions`](icons/actions) | Значки действий для панелей и меню: Fluent UI System Icons, тот же набор, что в Path |
 | [`icons/files`](icons/files) | Цветные знаки типа файла для списков, где Windows значок дать не может: содержимое архива, запись буфера обмена |
