@@ -86,6 +86,19 @@ def check_profile():
                 check(ratio(colors["action"], DATA[mode][surface]) >= 3, f"{name}/{mode}: accent on {surface}")
     for mode in ("light", "dark"):
         check(DATA["accents"]["graphite"][mode] == {r: DATA[mode][r] for r in roles}, "graphite is the default action")
+    for app, name in DATA["apps"].items():
+        check(name in DATA["accents"], f"{app}: unknown accent {name}")
+    check(len(set(DATA["apps"].values())) == len(DATA["apps"]), "two programs share an accent")
+    # The selected row is `selected` mixed with the accent; its text stays the ink.
+    for name, accent in DATA["accents"].items():
+        for mode in ("light", "dark"):
+            alpha = DATA["wash"][f"{mode}_accent_opacity"]
+            tint, under = (bytes.fromhex(c[1:]) for c in (accent[mode]["action"], DATA[mode]["selected"]))
+            row = "#" + bytes(round(u + (t - u) * alpha) for t, u in zip(tint, under)).hex()
+            if name == "graphite":
+                row = DATA[mode]["selected"]
+            check(ratio(DATA[mode]["ink"], row) >= 7, f"{name}/{mode}: text on the selected row")
+            check(ratio(row, DATA[mode]["hover"]) >= 1.2, f"{name}/{mode}: the selected row reads as hovered")
     for role, source in DATA["density"]["compact"].items():
         metrics = DATA["metrics"]
         check(metrics[source] <= metrics[role], f"compact {role} is larger than the regular one")

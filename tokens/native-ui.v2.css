@@ -1,4 +1,4 @@
-/* Generated from native-ui.v2.json (revision 2.10.0). Do not edit by hand. */
+/* Generated from native-ui.v2.json (revision 2.11.0). Do not edit by hand. */
 
 :root {
   --native-canvas: #F3F3F3;
@@ -93,6 +93,12 @@
   --native-sidebar-rail-below: 720px;
   --native-command-labels-below: 560px;
   --native-settings-stack-below: 480px;
+  --native-app-mark-size: 22px;
+  --native-app-mark-radius: 5px;
+  --native-meter-width: 36px;
+  --native-meter-height: 4px;
+  --native-color-wheel-size: 168px;
+  --native-color-wheel-thumb: 14px;
   --native-font-family: 'Inter', 'Segoe UI Variable', 'Segoe UI', sans-serif;
   --native-caption-size: 11px;
   --native-secondary-size: 12px;
@@ -116,6 +122,8 @@
   --native-wash-dark-tint: #FFFFFF;
   --native-wash-dark-hover-opacity: 0.04;
   --native-wash-disabled-opacity: 0.55;
+  --native-wash-light-accent-opacity: 0.13;
+  --native-wash-dark-accent-opacity: 0.16;
   --native-control-ms: 90ms;
   --native-popup-ms: 130ms;
   --native-panel-ms: 160ms;
