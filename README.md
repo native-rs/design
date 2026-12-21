@@ -17,6 +17,7 @@
 | [`tokens/native-ui.v2.json`](tokens/native-ui.v2.json) | Источник правды: темы `light` и `dark`, `accents`, `density`, `backdrop`, `metrics`, `type`, `motion`; `release` — версия Design |
 | [`tokens/CONTROLS.md`](tokens/CONTROLS.md) | Каталог общих элементов: устройство, клавиатура, масштаб, узкое окно, профиль оформления |
 | [`icons/actions`](icons/actions) | Значки действий для панелей и меню: Fluent UI System Icons, тот же набор, что в Path |
+| [`icons/files`](icons/files) | Цветные знаки типа файла для списков, где Windows значок дать не может: содержимое архива, запись буфера обмена |
 | [`docs/elements.html`](docs/elements.html) | Живой образец элементов в обеих темах, собирается `python3 docs/elements.py` |
 | [`tokens/export_css.py`](tokens/export_css.py) | Собирает `tokens/native-ui.v2.css` для сайта |
 | [`brand/generate_assets.py`](brand/generate_assets.py) | Собирает знак, значки компонентов и баннеры |
