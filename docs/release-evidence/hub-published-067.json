@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "release",
+  "source": {
+    "repo": "hub",
+    "ref": "refs/tags/v0.6.7",
+    "commit": "2de804d648d47544985439bc46763d0254901503"
+  },
+  "vendor": [
+    {
+      "upstream": "design",
+      "upstream_commit": "1110662dba02dd8f8c69f3b5aa2e2d4c8958c7a9",
+      "upstream_path": "tokens/native-ui.v2.json",
+      "path": "vendor/native-ui/tokens/native-ui.v2.json",
+      "sha256": "aa959a2505d428971e59d963632845c19a0c45539a26dc8852dbae8cfbdc2072"
+    },
+    {
+      "upstream": "sdk",
+      "upstream_commit": "ccadc6fbf1c8bf033fbdd33ab2f62f9b6eeed075",
+      "upstream_path": "crates/native-ui/tokens/native-ui.v2.json",
+      "path": "vendor/native-ui/tokens/native-ui.v2.json",
+      "sha256": "aa959a2505d428971e59d963632845c19a0c45539a26dc8852dbae8cfbdc2072"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "Hub.exe",
+      "kind": "app",
+      "sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb"
+    },
+    {
+      "name": "Hub-Preview-Setup-0.6.7-x64.exe",
+      "kind": "installer",
+      "sha256": "6fad51c4d6956f5c1524beb84625ea1ae7104f5bdf43374db3ac105b21fab438"
+    },
+    {
+      "name": "Hub-Setup-0.6.7-x64.exe",
+      "kind": "installer",
+      "sha256": "d10f45b73d07132644027bb30460f8efb5560109cc182c38ece39c5905c730cd"
+    }
+  ],
+  "checks": [
+    {
+      "artifact": "Hub.exe",
+      "id": "ui",
+      "status": "pass",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "2de804d648d47544985439bc46763d0254901503",
+      "evidence": "https://github.com/native-rs/hub/actions/runs/49779933400/job/153360240541",
+      "scope": "Published payload: responding Hub main window and screenshots. Not all layout or accessibility states."
+    },
+    {
+      "artifact": "Hub.exe",
+      "id": "keyboard",
+      "status": "not_run",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "2de804d648d47544985439bc46763d0254901503",
+      "scope": "No full keyboard/focus assertions on these exact assets."
+    },
+    {
+      "artifact": "Hub.exe",
+      "id": "theme",
+      "status": "not_run",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "2de804d648d47544985439bc46763d0254901503",
+      "scope": "No exact dark/light/High Contrast matrix."
+    },
+    {
+      "artifact": "Hub.exe",
+      "id": "scale",
+      "status": "not_run",
+      "subject_sha256": "170a987237ef2be4fcfdfe0df46a28fca1416b913c3364edf06c342c2ec0eefb",
+      "source_commit": "2de804d648d47544985439bc46763d0254901503",
+      "scope": "No 100%/150% physical Windows 11 acceptance."
+    },
+    {
+      "artifact": "Hub-Preview-Setup-0.6.7-x64.exe",
+      "id": "installer",
+      "status": "pass",
+      "subject_sha256": "6fad51c4d6956f5c1524beb84625ea1ae7104f5bdf43374db3ac105b21fab438",
+      "source_commit": "2de804d648d47544985439bc46763d0254901503",
+      "evidence": "https://github.com/native-rs/hub/actions/runs/49782443358/job/153368862677",
+      "scope": "Published Preview update via Hub 0.6.6; old published installer layout."
+    },
+    {
+      "artifact": "Hub-Setup-0.6.7-x64.exe",
+      "id": "installer",
+      "status": "pass",
+      "subject_sha256": "d10f45b73d07132644027bb30460f8efb5560109cc182c38ece39c5905c730cd",
+      "source_commit": "2de804d648d47544985439bc46763d0254901503",
+      "evidence": "https://github.com/native-rs/hub/actions/runs/49782041665/job/153367470581",
+      "scope": "Normal public 0.6.6→0.6.7; not V3, not fault recovery."
+    }
+  ]
+}
