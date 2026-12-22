@@ -5,18 +5,19 @@
 
 Визуальная система native.: токены, правила интерфейса и айдентика. Здесь собраны правила для окон, установщиков и страниц проектов.
 
-[Проверка 15 репозиториев и снимки интерфейсов от 12 декабря 2026 года](docs/audit-2026-12-12.md)
+**[Как выглядят компоненты: макет, выпущенное окно, расхождения](docs/released-ui.md)**
 
-[Окна Windows и критерии проверки](docs/desktop.md) · [Макеты Среза, Flow и Clip](docs/desktop.html)
+[Правила окон Windows](docs/desktop.md) · [Интерактивный стенд Среза, Flow и Clip](docs/desktop.html) · [Исторический аудит от 12 декабря](docs/audit-2026-12-12.md)
 
 ## Что где лежит
 
 | Путь | Назначение |
 | --- | --- |
 | [`INTERFACE.md`](INTERFACE.md) | Правила интерфейса: поверхности, состояния, размеры, значки, айдентика |
-| [`tokens/native-ui.v2.json`](tokens/native-ui.v2.json) | Источник правды: темы `light` и `dark`, `accents`, `density`, `backdrop`, `metrics`, `type`, `motion`; `release` — версия Design |
+| [`tokens/native-ui.v2.json`](tokens/native-ui.v2.json) | Источник правды: темы `light` и `dark`, `accents`, `apps`, `density`, `backdrop`, `metrics`, `type`, `motion`; `release` — версия Design |
 | [`tokens/CONTROLS.md`](tokens/CONTROLS.md) | Каталог общих элементов: устройство, клавиатура, масштаб, узкое окно, профиль оформления |
 | [`icons/actions`](icons/actions) | Значки действий для панелей и меню: Fluent UI System Icons, тот же набор, что в Path |
+| [`icons/files`](icons/files) | Цветные знаки типа файла для списков, где Windows значок дать не может: содержимое архива, запись буфера обмена |
 | [`docs/elements.html`](docs/elements.html) | Живой образец элементов в обеих темах, собирается `python3 docs/elements.py` |
 | [`tokens/export_css.py`](tokens/export_css.py) | Собирает `tokens/native-ui.v2.css` для сайта |
 | [`brand/generate_assets.py`](brand/generate_assets.py) | Собирает знак, значки компонентов и баннеры |
@@ -61,7 +62,7 @@ python3 check_consumers.py --only website sdk pack
 python3 ../srez/scripts/sync-palette.py tokens/native-ui.v2.json --check
 ```
 
-Первая команда проверяет баннеры и знаки, JSON в SDK и локальных копиях native-ui, а также CSS сайта. Для значка Flow в оболочке Windows проверяем исходный вектор с обводкой, для README — значок на подложке. Третья команда сверяет палитры и размеры Среза. Автоматическая сборка этого репозитория проверяет исходники и рендеры внутри `design`. Для сравнения с закрытыми соседними проектами нужны их рабочие копии.
+Первая команда проверяет баннеры и знаки, JSON в SDK и локальных копиях native-ui, а также CSS сайта. Для значка Flow в оболочке Windows проверяем исходный вектор с обводкой, для README — значок на подложке. Третья команда сверяет палитры и размеры Среза. Автоматическая сборка этого репозитория проверяет исходники и рендеры внутри `design`. Для сравнения с соседними проектами нужны их рабочие копии: скрипт не загружает файлы с GitHub.
 
 ## Знаки компонентов
 
