@@ -34,6 +34,7 @@ def check_tokens():
     desktop = json.loads((ROOT / "tokens/desktop.v1.json").read_text(encoding="utf-8"))
     metrics = DATA["metrics"]
     check(desktop["unit"] == "DIP" and desktop["schema_version"] == 1, "Invalid desktop units")
+    check(metrics["window_radius"] == 8, "Ordinary window radius must follow the Path outer-frame role (8 DIP)")
     bar = desktop["srez"]
     check(bar["bar_height"] == metrics["button_height"] + 2 * bar["inset"], "Capture bar clipping")
     check(desktop["clip"]["thumbnail"] < metrics["two_line_row_height"], "Thumbnail clipping")
